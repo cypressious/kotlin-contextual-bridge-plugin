@@ -1,5 +1,7 @@
 # Kotlin Contextual Bridge
 
+**AI NOTE: fully vibe coded**
+
 A Kotlin compiler plugin that generates [context parameter](https://kotlinlang.org/docs/context-parameters.html)
 bridges for member extensions.
 
