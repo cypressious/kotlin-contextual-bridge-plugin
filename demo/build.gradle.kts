@@ -7,3 +7,7 @@ plugins {
 application {
     mainClass = "demo.MainKt"
 }
+
+kotlin {
+    compilerOptions.allWarningsAsErrors = true
+}

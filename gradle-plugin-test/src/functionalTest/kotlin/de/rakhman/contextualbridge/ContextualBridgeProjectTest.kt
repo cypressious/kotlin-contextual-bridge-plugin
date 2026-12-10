@@ -41,7 +41,7 @@ private val simpleFile =
     fun useBridges(): String = "a".foo() + 1.bar
 
     fun main() {
-        val result = with(C()) { useBridges() }
+        val result = context(C()) { useBridges() }
         require(result == "a02") { result }
     }
     """

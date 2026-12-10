@@ -10,6 +10,7 @@ plugins {
 
 kotlin {
     explicitApi()
+    compilerOptions.allWarningsAsErrors = true
 
     androidNativeArm32()
     androidNativeArm64()

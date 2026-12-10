@@ -10,7 +10,10 @@ data class Money(val cents: Long, val currency: String) {
 /** Exchange rates relative to EUR. Member extensions with a default value, an operator and an infix function. */
 @ContextualBridge
 class ExchangeRates(private val rates: Map<String, Double>) {
+    // Only called through the generated bridges, which the IDE doesn't count as usages.
+    @Suppress("unused")
     val Number.eur: Money get() = money("EUR")
+    @Suppress("unused")
     val Number.usd: Money get() = money("USD")
 
     fun Number.money(currency: String = "EUR"): Money = Money((toDouble() * 100).roundToLong(), currency)

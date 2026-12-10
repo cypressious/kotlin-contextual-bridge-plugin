@@ -55,10 +55,8 @@ import org.jetbrains.kotlin.fir.toEffectiveVisibility
 import org.jetbrains.kotlin.fir.symbols.impl.FirClassLikeSymbol
 import org.jetbrains.kotlin.fir.toFirResolvedTypeRef
 import org.jetbrains.kotlin.fir.types.ConeKotlinType
-import org.jetbrains.kotlin.fir.types.builder.buildResolvedTypeRef
 import org.jetbrains.kotlin.fir.types.constructType
 import org.jetbrains.kotlin.fir.types.isNullableString
-import org.jetbrains.kotlin.fir.types.toLookupTag
 import org.jetbrains.kotlin.name.CallableId
 import org.jetbrains.kotlin.name.Name
 import org.jetbrains.kotlin.types.ConstantValueKind
@@ -132,7 +130,7 @@ private class BridgeBuilder(
     private val visibility: Visibility,
     private val callableId: CallableId,
 ) {
-    private val key = ContextualBridgeKey(ownerClass, member)
+    private val key = ContextualBridgeKey(member)
     private val origin: FirDeclarationOrigin = key.origin
     // Bridges live in a synthetic file without text, so they must not point into the file of the class:
     // the JVM backend would emit line numbers that don't exist in the bridge's file.
@@ -143,7 +141,7 @@ private class BridgeBuilder(
     private lateinit var typeParameters: List<FirTypeParameter>
     private lateinit var substitutor: ConeSubstitutor
 
-    fun buildFunction(): FirNamedFunctionSymbol? {
+    fun buildFunction(): FirNamedFunctionSymbol {
         member as FirNamedFunctionSymbol
         val symbol = FirNamedFunctionSymbol(callableId)
         val raw = member.rawStatus
