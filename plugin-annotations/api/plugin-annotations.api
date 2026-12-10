@@ -1,0 +1,3 @@
+public abstract interface annotation class de/rakhman/contextualbridge/ContextualBridge : java/lang/annotation/Annotation {
+}
+

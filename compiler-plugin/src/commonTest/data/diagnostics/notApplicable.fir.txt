@@ -1,0 +1,81 @@
+FILE: notApplicable.kt
+    package foo.bar
+
+    @R|de/rakhman/contextualbridge/ContextualBridge|() private final class PrivateClass : R|kotlin/Any| {
+        public constructor(): R|foo/bar/PrivateClass| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final fun R|kotlin/String|.foo(): R|kotlin/Unit| {
+        }
+
+    }
+    public final class Outer : R|kotlin/Any| {
+        public constructor(): R|foo/bar/Outer| {
+            super<R|kotlin/Any|>()
+        }
+
+        @R|de/rakhman/contextualbridge/ContextualBridge|() protected final class ProtectedNested : R|kotlin/Any| {
+            public constructor(): R|foo/bar/Outer.ProtectedNested| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final fun R|kotlin/String|.bar(): R|kotlin/Unit| {
+            }
+
+        }
+
+        private final class PrivateOuter : R|kotlin/Any| {
+            public constructor(): R|foo/bar/Outer.PrivateOuter| {
+                super<R|kotlin/Any|>()
+            }
+
+            @R|de/rakhman/contextualbridge/ContextualBridge|() public final class InsidePrivate : R|kotlin/Any| {
+                public constructor(): R|foo/bar/Outer.PrivateOuter.InsidePrivate| {
+                    super<R|kotlin/Any|>()
+                }
+
+                public final fun R|kotlin/String|.baz(): R|kotlin/Unit| {
+                }
+
+            }
+
+        }
+
+    }
+    public final fun local(): R|kotlin/Unit| {
+        @R|de/rakhman/contextualbridge/ContextualBridge|() local final class Local : R|kotlin/Any| {
+            public constructor(): R|<local>/Local| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final fun R|kotlin/String|.qux(): R|kotlin/Unit| {
+            }
+
+        }
+
+    }
+    @R|de/rakhman/contextualbridge/ContextualBridge|() internal final class InternalClass : R|kotlin/Any| {
+        public constructor(): R|foo/bar/InternalClass| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final fun R|kotlin/String|.internalBridge(): R|kotlin/Unit| {
+        }
+
+    }
+    context(<unused var>: R|foo/bar/PrivateClass|, <unused var>: R|foo/bar/InternalClass|)
+    private final fun test(): R|kotlin/Unit| {
+        String(a).<Unresolved name: foo>#()
+        String(a).<Unresolved name: bar>#()
+        String(a).<Unresolved name: baz>#()
+        context(R|<local>/<unused var>|) String(a).R|foo/bar/internalBridge|()
+    }
+    public final fun noContext(): R|kotlin/Unit| {
+        String(a).R|foo/bar/internalBridge<Inapplicable(INAPPLICABLE): foo/bar/internalBridge>#|()
+    }
+FILE: foo/bar/InternalClassContextualBridges.kt
+    package foo.bar
+
+    context(internalClass: R|foo/bar/InternalClass|)
+    internal final fun R|kotlin/String|.internalBridge(): R|kotlin/Unit|

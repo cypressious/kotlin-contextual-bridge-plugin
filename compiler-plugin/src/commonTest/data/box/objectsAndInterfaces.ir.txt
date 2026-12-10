@@ -1,0 +1,314 @@
+FILE fqName:foo.bar fileName:/objectsAndInterfaces.kt
+  CLASS CLASS name:Outer modality:FINAL visibility:public superTypes:[kotlin.Any]
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:foo.bar.Outer
+    CLASS CLASS name:Nested modality:FINAL visibility:public superTypes:[kotlin.Any]
+      annotations:
+        ContextualBridge
+      thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:foo.bar.Outer.Nested
+      CONSTRUCTOR visibility:public returnType:foo.bar.Outer.Nested [primary]
+        BLOCK_BODY
+          DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+          INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:Nested modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+      FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+        overridden:
+          public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+      FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun hashCode (): kotlin.Int declared in kotlin.Any
+      FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+        overridden:
+          public open fun toString (): kotlin.String declared in kotlin.Any
+      FUN name:inc2 visibility:public modality:FINAL returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Outer.Nested
+        VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.Int
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun inc2 (<this>: kotlin.Int): kotlin.Int declared in foo.bar.Outer.Nested'
+            CALL 'public final fun plus (other: kotlin.Int): kotlin.Int declared in kotlin.Int' type=kotlin.Int origin=PLUS
+              ARG <this>: GET_VAR '<this>(index:1): kotlin.Int declared in foo.bar.Outer.Nested.inc2' type=kotlin.Int origin=null
+              ARG other: CONST Int type=kotlin.Int value=2
+    CONSTRUCTOR visibility:public returnType:foo.bar.Outer [primary]
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:Outer modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Any
+  CLASS CLASS name:ScopeImpl modality:FINAL visibility:public superTypes:[foo.bar.Scope]
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:foo.bar.ScopeImpl
+    CONSTRUCTOR visibility:public returnType:foo.bar.ScopeImpl [primary]
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:ScopeImpl modality:FINAL visibility:public superTypes:[foo.bar.Scope]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in foo.bar.Scope
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in foo.bar.Scope
+    FUN FAKE_OVERRIDE name:shout visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Scope
+      VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.String
+      overridden:
+        public open fun shout (<this>: kotlin.String): kotlin.String declared in foo.bar.Scope
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in foo.bar.Scope
+    PROPERTY name:doubled visibility:public modality:OPEN [val]
+      overridden:
+        public abstract doubled: kotlin.Int declared in foo.bar.Scope
+      FUN name:<get-doubled> visibility:public modality:OPEN returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.ScopeImpl
+        VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.Int
+        correspondingProperty: PROPERTY name:doubled visibility:public modality:OPEN [val]
+        overridden:
+          public abstract fun <get-doubled> (<this>: kotlin.Int): kotlin.Int declared in foo.bar.Scope
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public open fun <get-doubled> (<this>: kotlin.Int): kotlin.Int declared in foo.bar.ScopeImpl'
+            CALL 'public final fun times (other: kotlin.Int): kotlin.Int declared in kotlin.Int' type=kotlin.Int origin=MUL
+              ARG <this>: GET_VAR '<this>(index:1): kotlin.Int declared in foo.bar.ScopeImpl.<get-doubled>' type=kotlin.Int origin=null
+              ARG other: CONST Int type=kotlin.Int value=2
+  CLASS INTERFACE name:Scope modality:ABSTRACT visibility:public superTypes:[kotlin.Any]
+    annotations:
+      ContextualBridge
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:foo.bar.Scope
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Any
+    FUN name:shout visibility:public modality:OPEN returnType:kotlin.String
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Scope
+      VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.String
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='public open fun shout (<this>: kotlin.String): kotlin.String declared in foo.bar.Scope'
+          CALL 'public final fun plus (other: kotlin.Any?): kotlin.String declared in kotlin.String' type=kotlin.String origin=PLUS
+            ARG <this>: CALL 'public final fun uppercase (<this>: kotlin.String): kotlin.String declared in kotlin.text' type=kotlin.String origin=null
+              ARG <this>: GET_VAR '<this>(index:1): kotlin.String declared in foo.bar.Scope.shout' type=kotlin.String origin=IMPLICIT_ARGUMENT
+            ARG other: CONST String type=kotlin.String value="!"
+    PROPERTY name:doubled visibility:public modality:ABSTRACT [val]
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-doubled> visibility:public modality:ABSTRACT returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Scope
+        VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.Int
+        correspondingProperty: PROPERTY name:doubled visibility:public modality:ABSTRACT [val]
+  CLASS OBJECT name:Formatter modality:FINAL visibility:public superTypes:[kotlin.Any]
+    annotations:
+      ContextualBridge
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:foo.bar.Formatter
+    PROPERTY name:prefix visibility:public modality:FINAL [var]
+      FIELD PROPERTY_BACKING_FIELD name:prefix type:kotlin.String visibility:private
+        EXPRESSION_BODY
+          CONST String type=kotlin.String value=">"
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-prefix> visibility:public modality:FINAL returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Formatter
+        correspondingProperty: PROPERTY name:prefix visibility:public modality:FINAL [var]
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun <get-prefix> (): kotlin.String declared in foo.bar.Formatter'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:prefix type:kotlin.String visibility:private' type=kotlin.String origin=null
+              receiver: GET_VAR '<this>: foo.bar.Formatter declared in foo.bar.Formatter.<get-prefix>' type=foo.bar.Formatter origin=null
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<set-prefix> visibility:public modality:FINAL returnType:kotlin.Unit
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Formatter
+        VALUE_PARAMETER kind:Regular name:<set-?> index:1 type:kotlin.String
+        correspondingProperty: PROPERTY name:prefix visibility:public modality:FINAL [var]
+        BLOCK_BODY
+          SET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:prefix type:kotlin.String visibility:private' type=kotlin.Unit origin=null
+            receiver: GET_VAR '<this>: foo.bar.Formatter declared in foo.bar.Formatter.<set-prefix>' type=foo.bar.Formatter origin=null
+            value: GET_VAR '<set-?>: kotlin.String declared in foo.bar.Formatter.<set-prefix>' type=kotlin.String origin=null
+    CONSTRUCTOR visibility:private returnType:foo.bar.Formatter [primary]
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS OBJECT name:Formatter modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Any
+    FUN name:formatted visibility:public modality:FINAL returnType:kotlin.String
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Formatter
+      VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.String
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='public final fun formatted (<this>: kotlin.String): kotlin.String declared in foo.bar.Formatter'
+          CALL 'public final fun plus (other: kotlin.Any?): kotlin.String declared in kotlin.String' type=kotlin.String origin=PLUS
+            ARG <this>: CALL 'public final fun <get-prefix> (): kotlin.String declared in foo.bar.Formatter' type=kotlin.String origin=GET_PROPERTY
+              ARG <this>: GET_VAR '<this>(index:0): foo.bar.Formatter declared in foo.bar.Formatter.formatted' type=foo.bar.Formatter origin=IMPLICIT_ARGUMENT
+            ARG other: GET_VAR '<this>(index:1): kotlin.String declared in foo.bar.Formatter.formatted' type=kotlin.String origin=null
+    FUN name:times visibility:public modality:FINAL returnType:kotlin.String [infix]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Formatter
+      VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.Int
+      VALUE_PARAMETER kind:Regular name:s index:2 type:kotlin.String
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='public final fun times (<this>: kotlin.Int, s: kotlin.String): kotlin.String declared in foo.bar.Formatter'
+          CALL 'public final fun repeat (<this>: kotlin.CharSequence, n: kotlin.Int): kotlin.String declared in kotlin.text' type=kotlin.String origin=null
+            ARG <this>: GET_VAR 's: kotlin.String declared in foo.bar.Formatter.times' type=kotlin.String origin=null
+            ARG n: GET_VAR '<this>(index:1): kotlin.Int declared in foo.bar.Formatter.times' type=kotlin.Int origin=null
+    FUN name:unaryMinus visibility:public modality:FINAL returnType:kotlin.String [operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Formatter
+      VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.String
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='public final fun unaryMinus (<this>: kotlin.String): kotlin.String declared in foo.bar.Formatter'
+          CALL 'public final fun reversed (<this>: kotlin.String): kotlin.String declared in kotlin.text' type=kotlin.String origin=null
+            ARG <this>: GET_VAR '<this>(index:1): kotlin.String declared in foo.bar.Formatter.unaryMinus' type=kotlin.String origin=IMPLICIT_ARGUMENT
+  FUN name:box visibility:public modality:FINAL returnType:kotlin.String
+    BLOCK_BODY
+      VAR name:result type:kotlin.String [val]
+        CALL 'public final fun with <T, R> (receiver: T of kotlin.with, block: @[ExtensionFunctionType] kotlin.Function1<T of kotlin.with, R of kotlin.with>): R of kotlin.with declared in kotlin' type=kotlin.String origin=null
+          TYPE_ARG T: foo.bar.Formatter
+          TYPE_ARG R: kotlin.String
+          ARG receiver: GET_OBJECT 'CLASS OBJECT name:Formatter modality:FINAL visibility:public superTypes:[kotlin.Any]' type=foo.bar.Formatter
+          ARG block: FUN_EXPR type=@[ExtensionFunctionType] kotlin.Function1<foo.bar.Formatter, kotlin.String> origin=LAMBDA
+            FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.String
+              VALUE_PARAMETER kind:ExtensionReceiver name:$this$with index:0 type:foo.bar.Formatter
+              BLOCK_BODY
+                RETURN type=kotlin.Nothing from='local final fun <anonymous> ($this$with: foo.bar.Formatter): kotlin.String declared in foo.bar.box'
+                  CALL 'public final fun with <T, R> (receiver: T of kotlin.with, block: @[ExtensionFunctionType] kotlin.Function1<T of kotlin.with, R of kotlin.with>): R of kotlin.with declared in kotlin' type=kotlin.String origin=null
+                    TYPE_ARG T: foo.bar.ScopeImpl
+                    TYPE_ARG R: kotlin.String
+                    ARG receiver: CONSTRUCTOR_CALL 'public constructor <init> () declared in foo.bar.ScopeImpl' type=foo.bar.ScopeImpl origin=null
+                    ARG block: FUN_EXPR type=@[ExtensionFunctionType] kotlin.Function1<foo.bar.ScopeImpl, kotlin.String> origin=LAMBDA
+                      FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.String
+                        VALUE_PARAMETER kind:ExtensionReceiver name:$this$with index:0 type:foo.bar.ScopeImpl
+                        BLOCK_BODY
+                          RETURN type=kotlin.Nothing from='local final fun <anonymous> ($this$with: foo.bar.ScopeImpl): kotlin.String declared in foo.bar.box.<anonymous>'
+                            CALL 'public final fun with <T, R> (receiver: T of kotlin.with, block: @[ExtensionFunctionType] kotlin.Function1<T of kotlin.with, R of kotlin.with>): R of kotlin.with declared in kotlin' type=kotlin.String origin=null
+                              TYPE_ARG T: foo.bar.Outer.Nested
+                              TYPE_ARG R: kotlin.String
+                              ARG receiver: CONSTRUCTOR_CALL 'public constructor <init> () declared in foo.bar.Outer.Nested' type=foo.bar.Outer.Nested origin=null
+                              ARG block: FUN_EXPR type=@[ExtensionFunctionType] kotlin.Function1<foo.bar.Outer.Nested, kotlin.String> origin=LAMBDA
+                                FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.String
+                                  VALUE_PARAMETER kind:ExtensionReceiver name:$this$with index:0 type:foo.bar.Outer.Nested
+                                  BLOCK_BODY
+                                    RETURN type=kotlin.Nothing from='local final fun <anonymous> ($this$with: foo.bar.Outer.Nested): kotlin.String declared in foo.bar.box.<anonymous>.<anonymous>'
+                                      CALL 'public final fun test ($context-Formatter: foo.bar.Formatter, $context-Scope: foo.bar.Scope, $context-Nested: foo.bar.Outer.Nested): kotlin.String declared in foo.bar' type=kotlin.String origin=null
+                                        ARG $context-Formatter: GET_VAR '$this$with: foo.bar.Formatter declared in foo.bar.box.<anonymous>' type=foo.bar.Formatter origin=IMPLICIT_ARGUMENT
+                                        ARG $context-Scope: GET_VAR '$this$with: foo.bar.ScopeImpl declared in foo.bar.box.<anonymous>.<anonymous>' type=foo.bar.ScopeImpl origin=IMPLICIT_ARGUMENT
+                                        ARG $context-Nested: GET_VAR '$this$with: foo.bar.Outer.Nested declared in foo.bar.box.<anonymous>.<anonymous>.<anonymous>' type=foo.bar.Outer.Nested origin=IMPLICIT_ARGUMENT
+      RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in foo.bar'
+        WHEN type=kotlin.String origin=IF
+          BRANCH
+            if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+              ARG arg0: GET_VAR 'val result: kotlin.String declared in foo.bar.box' type=kotlin.String origin=null
+              ARG arg1: CONST String type=kotlin.String value=">abbbdc8HI!3"
+            then: CONST String type=kotlin.String value="OK"
+          BRANCH
+            if: CONST Boolean type=kotlin.Boolean value=true
+            then: STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Fail: "
+              GET_VAR 'val result: kotlin.String declared in foo.bar.box' type=kotlin.String origin=null
+  FUN name:test visibility:public modality:FINAL returnType:kotlin.String
+    VALUE_PARAMETER UNDERSCORE_PARAMETER kind:Context name:$context-Formatter index:0 type:foo.bar.Formatter
+    VALUE_PARAMETER UNDERSCORE_PARAMETER kind:Context name:$context-Scope index:1 type:foo.bar.Scope
+    VALUE_PARAMETER UNDERSCORE_PARAMETER kind:Context name:$context-Nested index:2 type:foo.bar.Outer.Nested
+    BLOCK_BODY
+      RETURN type=kotlin.Nothing from='public final fun test ($context-Formatter: foo.bar.Formatter, $context-Scope: foo.bar.Scope, $context-Nested: foo.bar.Outer.Nested): kotlin.String declared in foo.bar'
+        CALL 'public final fun plus (other: kotlin.Any?): kotlin.String declared in kotlin.String' type=kotlin.String origin=PLUS
+          ARG <this>: CALL 'public final fun plus (other: kotlin.Any?): kotlin.String declared in kotlin.String' type=kotlin.String origin=PLUS
+            ARG <this>: CALL 'public final fun plus (other: kotlin.Any?): kotlin.String declared in kotlin.String' type=kotlin.String origin=PLUS
+              ARG <this>: CALL 'public final fun plus (other: kotlin.Any?): kotlin.String declared in kotlin.String' type=kotlin.String origin=PLUS
+                ARG <this>: CALL 'public final fun plus (other: kotlin.Any?): kotlin.String declared in kotlin.String' type=kotlin.String origin=PLUS
+                  ARG <this>: CALL 'public final fun formatted (formatter: foo.bar.Formatter, <this>: kotlin.String): kotlin.String declared in foo.bar' type=kotlin.String origin=null
+                    ARG formatter: GET_VAR '$context-Formatter: foo.bar.Formatter declared in foo.bar.test' type=foo.bar.Formatter origin=null
+                    ARG <this>: CONST String type=kotlin.String value="a"
+                  ARG other: CALL 'public final fun times (formatter: foo.bar.Formatter, <this>: kotlin.Int, s: kotlin.String): kotlin.String declared in foo.bar' type=kotlin.String origin=MUL
+                    ARG formatter: GET_VAR '$context-Formatter: foo.bar.Formatter declared in foo.bar.test' type=foo.bar.Formatter origin=null
+                    ARG <this>: CONST Int type=kotlin.Int value=3
+                    ARG s: CONST String type=kotlin.String value="b"
+                ARG other: CALL 'public final fun unaryMinus (formatter: foo.bar.Formatter, <this>: kotlin.String): kotlin.String declared in foo.bar' type=kotlin.String origin=null
+                  ARG formatter: GET_VAR '$context-Formatter: foo.bar.Formatter declared in foo.bar.test' type=foo.bar.Formatter origin=null
+                  ARG <this>: CONST String type=kotlin.String value="cd"
+              ARG other: CALL 'public final fun <get-doubled> (scope: foo.bar.Scope, <this>: kotlin.Int): kotlin.Int declared in foo.bar' type=kotlin.Int origin=GET_PROPERTY
+                ARG scope: GET_VAR '$context-Scope: foo.bar.Scope declared in foo.bar.test' type=foo.bar.Scope origin=null
+                ARG <this>: CONST Int type=kotlin.Int value=4
+            ARG other: CALL 'public final fun shout (scope: foo.bar.Scope, <this>: kotlin.String): kotlin.String declared in foo.bar' type=kotlin.String origin=null
+              ARG scope: GET_VAR '$context-Scope: foo.bar.Scope declared in foo.bar.test' type=foo.bar.Scope origin=null
+              ARG <this>: CONST String type=kotlin.String value="hi"
+          ARG other: CALL 'public final fun inc2 (nested: foo.bar.Outer.Nested, <this>: kotlin.Int): kotlin.Int declared in foo.bar' type=kotlin.Int origin=null
+            ARG nested: GET_VAR '$context-Nested: foo.bar.Outer.Nested declared in foo.bar.test' type=foo.bar.Outer.Nested origin=null
+            ARG <this>: CONST Int type=kotlin.Int value=1
+FILE fqName:foo.bar fileName:foo/bar/FormatterContextualBridges.kt
+  FUN GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:formatted visibility:public modality:FINAL returnType:kotlin.String
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Context name:formatter index:0 type:foo.bar.Formatter
+    VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.String
+    BLOCK_BODY
+      RETURN type=kotlin.Nothing from='public final fun formatted (formatter: foo.bar.Formatter, <this>: kotlin.String): kotlin.String declared in foo.bar'
+        CALL 'public final fun formatted (<this>: kotlin.String): kotlin.String declared in foo.bar.Formatter' type=kotlin.String origin=null
+          ARG <this>(index:0): GET_VAR 'formatter: foo.bar.Formatter declared in foo.bar.formatted' type=foo.bar.Formatter origin=null
+          ARG <this>(index:1): GET_VAR '<this>: kotlin.String declared in foo.bar.formatted' type=kotlin.String origin=null
+  FUN GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:times visibility:public modality:FINAL returnType:kotlin.String [infix]
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Context name:formatter index:0 type:foo.bar.Formatter
+    VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.Int
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Regular name:s index:2 type:kotlin.String
+    BLOCK_BODY
+      RETURN type=kotlin.Nothing from='public final fun times (formatter: foo.bar.Formatter, <this>: kotlin.Int, s: kotlin.String): kotlin.String declared in foo.bar'
+        CALL 'public final fun times (<this>: kotlin.Int, s: kotlin.String): kotlin.String declared in foo.bar.Formatter' type=kotlin.String origin=null
+          ARG <this>(index:0): GET_VAR 'formatter: foo.bar.Formatter declared in foo.bar.times' type=foo.bar.Formatter origin=null
+          ARG <this>(index:1): GET_VAR '<this>: kotlin.Int declared in foo.bar.times' type=kotlin.Int origin=null
+          ARG s: GET_VAR 's: kotlin.String declared in foo.bar.times' type=kotlin.String origin=null
+  FUN GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:unaryMinus visibility:public modality:FINAL returnType:kotlin.String [operator]
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Context name:formatter index:0 type:foo.bar.Formatter
+    VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.String
+    BLOCK_BODY
+      RETURN type=kotlin.Nothing from='public final fun unaryMinus (formatter: foo.bar.Formatter, <this>: kotlin.String): kotlin.String declared in foo.bar'
+        CALL 'public final fun unaryMinus (<this>: kotlin.String): kotlin.String declared in foo.bar.Formatter' type=kotlin.String origin=null
+          ARG <this>(index:0): GET_VAR 'formatter: foo.bar.Formatter declared in foo.bar.unaryMinus' type=foo.bar.Formatter origin=null
+          ARG <this>(index:1): GET_VAR '<this>: kotlin.String declared in foo.bar.unaryMinus' type=kotlin.String origin=null
+FILE fqName:foo.bar fileName:foo/bar/Outer_NestedContextualBridges.kt
+  FUN GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:inc2 visibility:public modality:FINAL returnType:kotlin.Int
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Context name:nested index:0 type:foo.bar.Outer.Nested
+    VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.Int
+    BLOCK_BODY
+      RETURN type=kotlin.Nothing from='public final fun inc2 (nested: foo.bar.Outer.Nested, <this>: kotlin.Int): kotlin.Int declared in foo.bar'
+        CALL 'public final fun inc2 (<this>: kotlin.Int): kotlin.Int declared in foo.bar.Outer.Nested' type=kotlin.Int origin=null
+          ARG <this>(index:0): GET_VAR 'nested: foo.bar.Outer.Nested declared in foo.bar.inc2' type=foo.bar.Outer.Nested origin=null
+          ARG <this>(index:1): GET_VAR '<this>: kotlin.Int declared in foo.bar.inc2' type=kotlin.Int origin=null
+FILE fqName:foo.bar fileName:foo/bar/ScopeContextualBridges.kt
+  FUN GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:shout visibility:public modality:FINAL returnType:kotlin.String
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Context name:scope index:0 type:foo.bar.Scope
+    VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.String
+    BLOCK_BODY
+      RETURN type=kotlin.Nothing from='public final fun shout (scope: foo.bar.Scope, <this>: kotlin.String): kotlin.String declared in foo.bar'
+        CALL 'public open fun shout (<this>: kotlin.String): kotlin.String declared in foo.bar.Scope' type=kotlin.String origin=null
+          ARG <this>(index:0): GET_VAR 'scope: foo.bar.Scope declared in foo.bar.shout' type=foo.bar.Scope origin=null
+          ARG <this>(index:1): GET_VAR '<this>: kotlin.String declared in foo.bar.shout' type=kotlin.String origin=null
+  PROPERTY GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:doubled visibility:public modality:FINAL [val]
+    FUN DEFAULT_PROPERTY_ACCESSOR name:<get-doubled> visibility:public modality:FINAL returnType:kotlin.Int
+      VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Context name:scope index:0 type:foo.bar.Scope
+      VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.Int
+      correspondingProperty: PROPERTY GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:doubled visibility:public modality:FINAL [val]
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='public final fun <get-doubled> (scope: foo.bar.Scope, <this>: kotlin.Int): kotlin.Int declared in foo.bar'
+          CALL 'public abstract fun <get-doubled> (<this>: kotlin.Int): kotlin.Int declared in foo.bar.Scope' type=kotlin.Int origin=null
+            ARG <this>(index:0): GET_VAR 'scope: foo.bar.Scope declared in foo.bar.<get-doubled>' type=foo.bar.Scope origin=null
+            ARG <this>(index:1): GET_VAR '<this>: kotlin.Int declared in foo.bar.<get-doubled>' type=kotlin.Int origin=null

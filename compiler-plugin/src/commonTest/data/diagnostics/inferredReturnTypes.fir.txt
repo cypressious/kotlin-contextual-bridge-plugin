@@ -1,0 +1,131 @@
+FILE: inferredReturnTypes.kt
+    package foo.bar
+
+    public abstract interface Base : R|kotlin/Any| {
+        public abstract fun R|kotlin/String|.overridden(): R|kotlin/Int|
+
+    }
+    @R|de/rakhman/contextualbridge/ContextualBridge|() public abstract class C : R|foo/bar/Base| {
+        public constructor(): R|foo/bar/C| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final fun R|kotlin/String|.expressionBody(): R|kotlin/Int| {
+            ^expressionBody this@R|foo/bar/C.expressionBody|.R|kotlin/String.length|
+        }
+
+        public final fun R|kotlin/String|.expressionBodyUnit(): R|kotlin/Unit| {
+            ^expressionBodyUnit R|kotlin/io/println|(this@R|foo/bar/C.expressionBodyUnit|)
+        }
+
+        public final fun <T> R|T|.generic(): R|kotlin/collections/List<T>| {
+            ^generic R|kotlin/collections/listOf|<R|T|>(this@R|foo/bar/C.generic|)
+        }
+
+        public final fun R|kotlin/String|.lambda(): R|() -> kotlin/Int| {
+            ^lambda fun <anonymous>(): R|kotlin/Int| <inline=NoInline>  {
+                ^ this@R|foo/bar/C.lambda|.R|kotlin/String.length|
+            }
+
+        }
+
+        public final fun R|kotlin/String|.nothing(): R|kotlin/Nothing| {
+            ^nothing R|kotlin/error|(this@R|foo/bar/C.nothing|)
+        }
+
+        public final suspend fun R|kotlin/String|.suspending(): R|kotlin/Int| {
+            ^suspending this@R|foo/bar/C.suspending|.R|kotlin/String.length|
+        }
+
+        public final infix fun R|kotlin/Int|.plusInfix(other: R|kotlin/Int|): R|kotlin/Int| {
+            ^plusInfix this@R|foo/bar/C.plusInfix|.R|kotlin/Int.plus|(R|<local>/other|)
+        }
+
+        public open override fun R|kotlin/String|.overridden(): R|kotlin/Int| {
+            ^overridden this@R|foo/bar/C.overridden|.R|kotlin/String.length|
+        }
+
+        public final val R|kotlin/Int|.getterExpression: R|kotlin/Int|
+            public get(): R|kotlin/Int| {
+                ^ this@R|foo/bar/C.getterExpression|
+            }
+
+        public final var R|kotlin/Int|.mutable: R|kotlin/Int|
+            public get(): R|kotlin/Int| {
+                ^ this@R|foo/bar/C.mutable|
+            }
+            public set(value: R|kotlin/Int|): R|kotlin/Unit| {
+            }
+
+        internal final fun R|kotlin/String|.internalInferred(): R|kotlin/Int| {
+            ^internalInferred this@R|foo/bar/C.internalInferred|.R|kotlin/String.length|
+        }
+
+        private final fun R|kotlin/String|.privateInferred(): R|kotlin/Int| {
+            ^privateInferred this@R|foo/bar/C.privateInferred|.R|kotlin/String.length|
+        }
+
+        protected final fun R|kotlin/String|.protectedInferred(): R|kotlin/Int| {
+            ^protectedInferred this@R|foo/bar/C.protectedInferred|.R|kotlin/String.length|
+        }
+
+        public final fun noReceiverInferred(): R|kotlin/Int| {
+            ^noReceiverInferred Int(1)
+        }
+
+        public final val noReceiverProperty: R|kotlin/Int| = Int(1)
+            public get(): R|kotlin/Int|
+
+        public final fun R|kotlin/String|.explicit(): R|kotlin/Int| {
+            ^explicit this@R|foo/bar/C.explicit|.R|kotlin/String.length|
+        }
+
+        public final fun R|kotlin/String|.explicitUnit(): R|kotlin/Unit| {
+            ^explicitUnit R|kotlin/io/println|(this@R|foo/bar/C.explicitUnit|)
+        }
+
+        public final fun R|kotlin/String|.blockBodyImplicitUnit(): R|kotlin/Unit| {
+            R|kotlin/io/println|(this@R|foo/bar/C.blockBodyImplicitUnit|)
+        }
+
+        public final fun R|kotlin/String|.explicitNothing(): R|kotlin/Nothing| {
+            ^explicitNothing R|kotlin/error|(this@R|foo/bar/C.explicitNothing|)
+        }
+
+        public final val R|kotlin/Int|.explicitProperty: R|kotlin/Int|
+            public get(): R|kotlin/Int| {
+                ^ this@R|foo/bar/C.explicitProperty|
+            }
+
+    }
+    context(c: R|foo/bar/C|)
+    public final fun test(): R|kotlin/Unit| {
+        context(R|<local>/c|) String(a).R|foo/bar/explicit|()
+        context(R|<local>/c|) String(a).R|foo/bar/explicitUnit|()
+        context(R|<local>/c|) String(a).R|foo/bar/blockBodyImplicitUnit|()
+        context(R|<local>/c|) Int(1).R|foo/bar/explicitProperty|
+        String(a).<Unresolved name: expressionBody>#()
+        String(a).<Unresolved name: expressionBodyUnit>#()
+        String(a).<Unresolved name: generic>#()
+        String(a).<Unresolved name: lambda>#()
+        String(a).<Unresolved name: overridden>#()
+        IntegerLiteral(1).<Unresolved name: getterExpression>#
+        IntegerLiteral(1).<Unresolved name: mutable>#
+        String(a).<Unresolved name: internalInferred>#()
+        String(a).<Unresolved name: privateInferred>#()
+        String(a).<Unresolved name: protectedInferred>#()
+    }
+FILE: foo/bar/CContextualBridges.kt
+    package foo.bar
+
+    context(c: R|foo/bar/C|)
+    public final fun R|kotlin/String|.explicit(): R|kotlin/Int|
+    context(c: R|foo/bar/C|)
+    public final fun R|kotlin/String|.explicitUnit(): R|kotlin/Unit|
+    context(c: R|foo/bar/C|)
+    public final fun R|kotlin/String|.blockBodyImplicitUnit(): R|kotlin/Unit|
+    context(c: R|foo/bar/C|)
+    public final fun R|kotlin/String|.explicitNothing(): R|kotlin/Nothing|
+    context(c: R|foo/bar/C|)
+    public final val R|kotlin/Int|.explicitProperty: R|kotlin/Int|
+        public get(): R|kotlin/Int|

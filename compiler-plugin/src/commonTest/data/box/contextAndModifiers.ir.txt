@@ -1,0 +1,274 @@
+FILE fqName:foo.bar fileName:/contextAndModifiers.kt
+  CLASS CLASS name:Logger modality:FINAL visibility:public superTypes:[kotlin.Any]
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:foo.bar.Logger
+    PROPERTY name:lines visibility:public modality:FINAL [val]
+      FIELD PROPERTY_BACKING_FIELD name:lines type:kotlin.collections.MutableList<kotlin.String> visibility:private [final]
+        EXPRESSION_BODY
+          CALL 'public final fun mutableListOf <T> (): kotlin.collections.MutableList<T of kotlin.collections.mutableListOf> declared in kotlin.collections' type=kotlin.collections.MutableList<kotlin.String> origin=null
+            TYPE_ARG T: kotlin.String
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-lines> visibility:public modality:FINAL returnType:kotlin.collections.MutableList<kotlin.String>
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Logger
+        correspondingProperty: PROPERTY name:lines visibility:public modality:FINAL [val]
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun <get-lines> (): kotlin.collections.MutableList<kotlin.String> declared in foo.bar.Logger'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:lines type:kotlin.collections.MutableList<kotlin.String> visibility:private [final]' type=kotlin.collections.MutableList<kotlin.String> origin=null
+              receiver: GET_VAR '<this>: foo.bar.Logger declared in foo.bar.Logger.<get-lines>' type=foo.bar.Logger origin=null
+    CONSTRUCTOR visibility:public returnType:foo.bar.Logger [primary]
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:Logger modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Any
+  CLASS CLASS name:Service modality:FINAL visibility:public superTypes:[kotlin.Any]
+    annotations:
+      ContextualBridge
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:foo.bar.Service
+    PROPERTY name:name visibility:private modality:FINAL [val]
+      FIELD PROPERTY_BACKING_FIELD name:name type:kotlin.String visibility:private [final]
+        EXPRESSION_BODY
+          GET_VAR 'name: kotlin.String declared in foo.bar.Service.<init>' type=kotlin.String origin=INITIALIZE_PROPERTY_FROM_PARAMETER
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-name> visibility:private modality:FINAL returnType:kotlin.String
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Service
+        correspondingProperty: PROPERTY name:name visibility:private modality:FINAL [val]
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='private final fun <get-name> (): kotlin.String declared in foo.bar.Service'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:name type:kotlin.String visibility:private [final]' type=kotlin.String origin=null
+              receiver: GET_VAR '<this>: foo.bar.Service declared in foo.bar.Service.<get-name>' type=foo.bar.Service origin=null
+    PROPERTY name:defaultTimes visibility:public modality:FINAL [val]
+      FIELD PROPERTY_BACKING_FIELD name:defaultTimes type:kotlin.Int visibility:private [final]
+        EXPRESSION_BODY
+          CONST Int type=kotlin.Int value=7
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-defaultTimes> visibility:public modality:FINAL returnType:kotlin.Int
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Service
+        correspondingProperty: PROPERTY name:defaultTimes visibility:public modality:FINAL [val]
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun <get-defaultTimes> (): kotlin.Int declared in foo.bar.Service'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:defaultTimes type:kotlin.Int visibility:private [final]' type=kotlin.Int origin=null
+              receiver: GET_VAR '<this>: foo.bar.Service declared in foo.bar.Service.<get-defaultTimes>' type=foo.bar.Service origin=null
+    CONSTRUCTOR visibility:public returnType:foo.bar.Service [primary]
+      VALUE_PARAMETER kind:Regular name:name index:0 type:kotlin.String
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:Service modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Any
+    FUN name:internalExt visibility:internal modality:FINAL returnType:kotlin.String
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Service
+      VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.String
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='internal final fun internalExt (<this>: kotlin.String): kotlin.String declared in foo.bar.Service'
+          STRING_CONCATENATION type=kotlin.String
+            CONST String type=kotlin.String value="internal "
+            GET_VAR '<this>(index:1): kotlin.String declared in foo.bar.Service.internalExt' type=kotlin.String origin=null
+    FUN name:isA visibility:public modality:FINAL returnType:kotlin.Boolean [inline]
+      TYPE_PARAMETER name:T index:0 variance: superTypes:[kotlin.Any?] reified:true
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Service
+      VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.Any
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='public final fun isA <T> (<this>: kotlin.Any): kotlin.Boolean declared in foo.bar.Service'
+          TYPE_OP type=kotlin.Boolean origin=INSTANCEOF typeOperand=T of foo.bar.Service.isA
+            GET_VAR '<this>(index:1): kotlin.Any declared in foo.bar.Service.isA' type=kotlin.Any origin=null
+    FUN name:privateExt visibility:private modality:FINAL returnType:kotlin.Unit
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Service
+      VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.String
+      BLOCK_BODY
+    FUN name:process visibility:public modality:FINAL returnType:kotlin.String
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Service
+      VALUE_PARAMETER kind:Context name:logger index:1 type:foo.bar.Logger
+      VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:2 type:kotlin.String
+      VALUE_PARAMETER kind:Regular name:times index:3 type:kotlin.Int
+        EXPRESSION_BODY
+          CALL 'public final fun <get-defaultTimes> (): kotlin.Int declared in foo.bar.Service' type=kotlin.Int origin=GET_PROPERTY
+            ARG <this>: GET_VAR '<this>(index:0): foo.bar.Service declared in foo.bar.Service.process' type=foo.bar.Service origin=IMPLICIT_ARGUMENT
+      VALUE_PARAMETER kind:Regular name:tags index:4 type:kotlin.Array<out kotlin.String> varargElementType:kotlin.String [vararg]
+      BLOCK_BODY
+        CALL 'public final fun plusAssign <T> (<this>: kotlin.collections.MutableCollection<in T of kotlin.collections.plusAssign>, element: T of kotlin.collections.plusAssign): kotlin.Unit declared in kotlin.collections' type=kotlin.Unit origin=PLUSEQ
+          TYPE_ARG T: kotlin.String
+          ARG <this>: CALL 'public final fun <get-lines> (): kotlin.collections.MutableList<kotlin.String> declared in foo.bar.Logger' type=kotlin.collections.MutableList<kotlin.String> origin=PLUSEQ
+            ARG <this>: GET_VAR 'logger: foo.bar.Logger declared in foo.bar.Service.process' type=foo.bar.Logger origin=null
+          ARG element: STRING_CONCATENATION type=kotlin.String
+            CALL 'private final fun <get-name> (): kotlin.String declared in foo.bar.Service' type=kotlin.String origin=GET_PROPERTY
+              ARG <this>: GET_VAR '<this>(index:0): foo.bar.Service declared in foo.bar.Service.process' type=foo.bar.Service origin=IMPLICIT_ARGUMENT
+            CONST String type=kotlin.String value=":"
+            GET_VAR '<this>(index:2): kotlin.String declared in foo.bar.Service.process' type=kotlin.String origin=null
+            CONST String type=kotlin.String value=":"
+            GET_VAR 'times: kotlin.Int declared in foo.bar.Service.process' type=kotlin.Int origin=null
+            CONST String type=kotlin.String value=":"
+            CALL 'public final fun joinToString <T> (<this>: kotlin.Array<out T of kotlin.collections.joinToString>, separator: kotlin.CharSequence, prefix: kotlin.CharSequence, postfix: kotlin.CharSequence, limit: kotlin.Int, truncated: kotlin.CharSequence, transform: kotlin.Function1<T of kotlin.collections.joinToString, kotlin.CharSequence>?): kotlin.String declared in kotlin.collections' type=kotlin.String origin=null
+              TYPE_ARG T: kotlin.String
+              ARG <this>: GET_VAR 'tags: kotlin.Array<out kotlin.String> declared in foo.bar.Service.process' type=kotlin.Array<out kotlin.String> origin=null
+        RETURN type=kotlin.Nothing from='public final fun process (logger: foo.bar.Logger, <this>: kotlin.String, times: kotlin.Int, vararg tags: kotlin.String): kotlin.String declared in foo.bar.Service'
+          GET_VAR '<this>(index:2): kotlin.String declared in foo.bar.Service.process' type=kotlin.String origin=null
+    FUN name:protectedExt visibility:protected modality:FINAL returnType:kotlin.Unit
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Service
+      VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.String
+      BLOCK_BODY
+    FUN name:suspending visibility:public modality:FINAL returnType:kotlin.Int [suspend]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Service
+      VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.Int
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='public final fun suspending (<this>: kotlin.Int): kotlin.Int declared in foo.bar.Service'
+          CALL 'public final fun plus (other: kotlin.Int): kotlin.Int declared in kotlin.Int' type=kotlin.Int origin=PLUS
+            ARG <this>: GET_VAR '<this>(index:1): kotlin.Int declared in foo.bar.Service.suspending' type=kotlin.Int origin=null
+            ARG other: CONST Int type=kotlin.Int value=1
+  FUN name:box visibility:public modality:FINAL returnType:kotlin.String
+    BLOCK_BODY
+      VAR name:logger type:foo.bar.Logger [val]
+        CONSTRUCTOR_CALL 'public constructor <init> () declared in foo.bar.Logger' type=foo.bar.Logger origin=null
+      VAR name:result type:kotlin.String [val]
+        CALL 'public final fun with <T, R> (receiver: T of kotlin.with, block: @[ExtensionFunctionType] kotlin.Function1<T of kotlin.with, R of kotlin.with>): R of kotlin.with declared in kotlin' type=kotlin.String origin=null
+          TYPE_ARG T: foo.bar.Service
+          TYPE_ARG R: kotlin.String
+          ARG receiver: CONSTRUCTOR_CALL 'public constructor <init> (name: kotlin.String) declared in foo.bar.Service' type=foo.bar.Service origin=null
+            ARG name: CONST String type=kotlin.String value="svc"
+          ARG block: FUN_EXPR type=@[ExtensionFunctionType] kotlin.Function1<foo.bar.Service, kotlin.String> origin=LAMBDA
+            FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.String
+              VALUE_PARAMETER kind:ExtensionReceiver name:$this$with index:0 type:foo.bar.Service
+              BLOCK_BODY
+                RETURN type=kotlin.Nothing from='local final fun <anonymous> ($this$with: foo.bar.Service): kotlin.String declared in foo.bar.box'
+                  CALL 'public final fun with <T, R> (receiver: T of kotlin.with, block: @[ExtensionFunctionType] kotlin.Function1<T of kotlin.with, R of kotlin.with>): R of kotlin.with declared in kotlin' type=kotlin.String origin=null
+                    TYPE_ARG T: foo.bar.Logger
+                    TYPE_ARG R: kotlin.String
+                    ARG receiver: GET_VAR 'val logger: foo.bar.Logger declared in foo.bar.box' type=foo.bar.Logger origin=null
+                    ARG block: FUN_EXPR type=@[ExtensionFunctionType] kotlin.Function1<foo.bar.Logger, kotlin.String> origin=LAMBDA
+                      FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.String
+                        VALUE_PARAMETER kind:ExtensionReceiver name:$this$with index:0 type:foo.bar.Logger
+                        BLOCK_BODY
+                          RETURN type=kotlin.Nothing from='local final fun <anonymous> ($this$with: foo.bar.Logger): kotlin.String declared in foo.bar.box.<anonymous>'
+                            CALL 'public final fun test ($context-Service: foo.bar.Service, $context-Logger: foo.bar.Logger): kotlin.String declared in foo.bar' type=kotlin.String origin=null
+                              ARG $context-Service: GET_VAR '$this$with: foo.bar.Service declared in foo.bar.box.<anonymous>' type=foo.bar.Service origin=IMPLICIT_ARGUMENT
+                              ARG $context-Logger: GET_VAR '$this$with: foo.bar.Logger declared in foo.bar.box.<anonymous>.<anonymous>' type=foo.bar.Logger origin=IMPLICIT_ARGUMENT
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: GET_VAR 'val result: kotlin.String declared in foo.bar.box' type=kotlin.String origin=null
+              ARG arg1: CONST String type=kotlin.String value="true internal z"
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in foo.bar'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Fail result: "
+              GET_VAR 'val result: kotlin.String declared in foo.bar.box' type=kotlin.String origin=null
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: CALL 'public final fun <get-lines> (): kotlin.collections.MutableList<kotlin.String> declared in foo.bar.Logger' type=kotlin.collections.MutableList<kotlin.String> origin=GET_PROPERTY
+                ARG <this>: GET_VAR 'val logger: foo.bar.Logger declared in foo.bar.box' type=foo.bar.Logger origin=null
+              ARG arg1: CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<kotlin.String> origin=null
+                TYPE_ARG T: kotlin.String
+                ARG elements: VARARG type=kotlin.Array<out kotlin.String> varargElementType=kotlin.String
+                  CONST String type=kotlin.String value="svc:a:7:"
+                  CONST String type=kotlin.String value="svc:b:1:x, y"
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in foo.bar'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Fail log: "
+              CALL 'public final fun <get-lines> (): kotlin.collections.MutableList<kotlin.String> declared in foo.bar.Logger' type=kotlin.collections.MutableList<kotlin.String> origin=GET_PROPERTY
+                ARG <this>: GET_VAR 'val logger: foo.bar.Logger declared in foo.bar.box' type=foo.bar.Logger origin=null
+      RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in foo.bar'
+        CONST String type=kotlin.String value="OK"
+  FUN name:test visibility:public modality:FINAL returnType:kotlin.String
+    VALUE_PARAMETER UNDERSCORE_PARAMETER kind:Context name:$context-Service index:0 type:foo.bar.Service
+    VALUE_PARAMETER UNDERSCORE_PARAMETER kind:Context name:$context-Logger index:1 type:foo.bar.Logger
+    BLOCK_BODY
+      TYPE_OP type=kotlin.Unit origin=IMPLICIT_COERCION_TO_UNIT typeOperand=kotlin.Unit
+        CALL 'public final fun process (service: foo.bar.Service, logger: foo.bar.Logger, <this>: kotlin.String, times: kotlin.Int, vararg tags: kotlin.String): kotlin.String declared in foo.bar' type=kotlin.String origin=null
+          ARG service: GET_VAR '$context-Service: foo.bar.Service declared in foo.bar.test' type=foo.bar.Service origin=null
+          ARG logger: GET_VAR '$context-Logger: foo.bar.Logger declared in foo.bar.test' type=foo.bar.Logger origin=null
+          ARG <this>: CONST String type=kotlin.String value="a"
+      TYPE_OP type=kotlin.Unit origin=IMPLICIT_COERCION_TO_UNIT typeOperand=kotlin.Unit
+        CALL 'public final fun process (service: foo.bar.Service, logger: foo.bar.Logger, <this>: kotlin.String, times: kotlin.Int, vararg tags: kotlin.String): kotlin.String declared in foo.bar' type=kotlin.String origin=null
+          ARG service: GET_VAR '$context-Service: foo.bar.Service declared in foo.bar.test' type=foo.bar.Service origin=null
+          ARG logger: GET_VAR '$context-Logger: foo.bar.Logger declared in foo.bar.test' type=foo.bar.Logger origin=null
+          ARG <this>: CONST String type=kotlin.String value="b"
+          ARG times: CONST Int type=kotlin.Int value=1
+          ARG tags: VARARG type=kotlin.Array<out kotlin.String> varargElementType=kotlin.String
+            CONST String type=kotlin.String value="x"
+            CONST String type=kotlin.String value="y"
+      VAR name:isString type:kotlin.Boolean [val]
+        WHEN type=kotlin.Boolean origin=ANDAND
+          BRANCH
+            if: CALL 'public final fun isA <T> (service: foo.bar.Service, <this>: kotlin.Any): kotlin.Boolean declared in foo.bar' type=kotlin.Boolean origin=null
+              TYPE_ARG T: kotlin.String
+              ARG service: GET_VAR '$context-Service: foo.bar.Service declared in foo.bar.test' type=foo.bar.Service origin=null
+              ARG <this>: CONST String type=kotlin.String value="s"
+            then: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=null
+              ARG <this>: CALL 'public final fun isA <T> (service: foo.bar.Service, <this>: kotlin.Any): kotlin.Boolean declared in foo.bar' type=kotlin.Boolean origin=null
+                TYPE_ARG T: kotlin.String
+                ARG service: GET_VAR '$context-Service: foo.bar.Service declared in foo.bar.test' type=foo.bar.Service origin=null
+                ARG <this>: CONST Int type=kotlin.Int value=1
+          BRANCH
+            if: CONST Boolean type=kotlin.Boolean value=true
+            then: CONST Boolean type=kotlin.Boolean value=false
+      RETURN type=kotlin.Nothing from='public final fun test ($context-Service: foo.bar.Service, $context-Logger: foo.bar.Logger): kotlin.String declared in foo.bar'
+        STRING_CONCATENATION type=kotlin.String
+          GET_VAR 'val isString: kotlin.Boolean declared in foo.bar.test' type=kotlin.Boolean origin=null
+          CONST String type=kotlin.String value=" "
+          CALL 'internal final fun internalExt (service: foo.bar.Service, <this>: kotlin.String): kotlin.String declared in foo.bar' type=kotlin.String origin=null
+            ARG service: GET_VAR '$context-Service: foo.bar.Service declared in foo.bar.test' type=foo.bar.Service origin=null
+            ARG <this>: CONST String type=kotlin.String value="z"
+FILE fqName:foo.bar fileName:foo/bar/ServiceContextualBridges.kt
+  FUN GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:internalExt visibility:internal modality:FINAL returnType:kotlin.String
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Context name:service index:0 type:foo.bar.Service
+    VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.String
+    BLOCK_BODY
+      RETURN type=kotlin.Nothing from='internal final fun internalExt (service: foo.bar.Service, <this>: kotlin.String): kotlin.String declared in foo.bar'
+        CALL 'internal final fun internalExt (<this>: kotlin.String): kotlin.String declared in foo.bar.Service' type=kotlin.String origin=null
+          ARG <this>(index:0): GET_VAR 'service: foo.bar.Service declared in foo.bar.internalExt' type=foo.bar.Service origin=null
+          ARG <this>(index:1): GET_VAR '<this>: kotlin.String declared in foo.bar.internalExt' type=kotlin.String origin=null
+  FUN GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:isA visibility:public modality:FINAL returnType:kotlin.Boolean [inline]
+    TYPE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:T index:0 variance: superTypes:[kotlin.Any?] reified:true
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Context name:service index:0 type:foo.bar.Service
+    VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.Any
+    BLOCK_BODY
+      RETURN type=kotlin.Nothing from='public final fun isA <T> (service: foo.bar.Service, <this>: kotlin.Any): kotlin.Boolean declared in foo.bar'
+        CALL 'public final fun isA <T> (<this>: kotlin.Any): kotlin.Boolean declared in foo.bar.Service' type=kotlin.Boolean origin=null
+          TYPE_ARG T: T of foo.bar.isA
+          ARG <this>(index:0): GET_VAR 'service: foo.bar.Service declared in foo.bar.isA' type=foo.bar.Service origin=null
+          ARG <this>(index:1): GET_VAR '<this>: kotlin.Any declared in foo.bar.isA' type=kotlin.Any origin=null
+  FUN GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:process visibility:public modality:FINAL returnType:kotlin.String
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Context name:service index:0 type:foo.bar.Service
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Context name:logger index:1 type:foo.bar.Logger
+    VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:2 type:kotlin.String
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Regular name:times index:3 type:kotlin.Int
+      EXPRESSION_BODY
+        CALL 'public final fun <get-defaultTimes> (): kotlin.Int declared in foo.bar.Service' type=kotlin.Int origin=GET_PROPERTY
+          ARG <this>: GET_VAR 'service: foo.bar.Service declared in foo.bar.process' type=foo.bar.Service origin=IMPLICIT_ARGUMENT
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Regular name:tags index:4 type:kotlin.Array<out kotlin.String> varargElementType:kotlin.String [vararg]
+    BLOCK_BODY
+      RETURN type=kotlin.Nothing from='public final fun process (service: foo.bar.Service, logger: foo.bar.Logger, <this>: kotlin.String, times: kotlin.Int, vararg tags: kotlin.String): kotlin.String declared in foo.bar'
+        CALL 'public final fun process (logger: foo.bar.Logger, <this>: kotlin.String, times: kotlin.Int, vararg tags: kotlin.String): kotlin.String declared in foo.bar.Service' type=kotlin.String origin=null
+          ARG <this>(index:0): GET_VAR 'service: foo.bar.Service declared in foo.bar.process' type=foo.bar.Service origin=null
+          ARG logger: GET_VAR 'logger: foo.bar.Logger declared in foo.bar.process' type=foo.bar.Logger origin=null
+          ARG <this>(index:2): GET_VAR '<this>: kotlin.String declared in foo.bar.process' type=kotlin.String origin=null
+          ARG times: GET_VAR 'times: kotlin.Int declared in foo.bar.process' type=kotlin.Int origin=null
+          ARG tags: GET_VAR 'tags: kotlin.Array<out kotlin.String> declared in foo.bar.process' type=kotlin.Array<out kotlin.String> origin=null
+  FUN GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:suspending visibility:public modality:FINAL returnType:kotlin.Int [suspend]
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Context name:service index:0 type:foo.bar.Service
+    VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.Int
+    BLOCK_BODY
+      RETURN type=kotlin.Nothing from='public final fun suspending (service: foo.bar.Service, <this>: kotlin.Int): kotlin.Int declared in foo.bar'
+        CALL 'public final fun suspending (<this>: kotlin.Int): kotlin.Int declared in foo.bar.Service' type=kotlin.Int origin=null
+          ARG <this>(index:0): GET_VAR 'service: foo.bar.Service declared in foo.bar.suspending' type=foo.bar.Service origin=null
+          ARG <this>(index:1): GET_VAR '<this>: kotlin.Int declared in foo.bar.suspending' type=kotlin.Int origin=null

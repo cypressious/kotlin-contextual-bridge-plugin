@@ -1,0 +1,367 @@
+FILE fqName:foo.bar fileName:/generics.kt
+  CLASS CLASS name:Bounded modality:FINAL visibility:public superTypes:[kotlin.Any]
+    annotations:
+      ContextualBridge
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:foo.bar.Bounded<T of foo.bar.Bounded>
+    TYPE_PARAMETER name:T index:0 variance: superTypes:[kotlin.Comparable<T of foo.bar.Bounded>] reified:false
+    PROPERTY name:min visibility:public modality:FINAL [val]
+      FIELD PROPERTY_BACKING_FIELD name:min type:T of foo.bar.Bounded visibility:private [final]
+        EXPRESSION_BODY
+          GET_VAR 'min: T of foo.bar.Bounded declared in foo.bar.Bounded.<init>' type=T of foo.bar.Bounded origin=INITIALIZE_PROPERTY_FROM_PARAMETER
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-min> visibility:public modality:FINAL returnType:T of foo.bar.Bounded
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Bounded<T of foo.bar.Bounded>
+        correspondingProperty: PROPERTY name:min visibility:public modality:FINAL [val]
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun <get-min> (): T of foo.bar.Bounded declared in foo.bar.Bounded'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:min type:T of foo.bar.Bounded visibility:private [final]' type=T of foo.bar.Bounded origin=null
+              receiver: GET_VAR '<this>: foo.bar.Bounded<T of foo.bar.Bounded> declared in foo.bar.Bounded.<get-min>' type=foo.bar.Bounded<T of foo.bar.Bounded> origin=null
+    CONSTRUCTOR visibility:public returnType:foo.bar.Bounded<T of foo.bar.Bounded> [primary]
+      VALUE_PARAMETER kind:Regular name:min index:0 type:T of foo.bar.Bounded
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:Bounded modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Any
+    FUN name:atLeastMin visibility:public modality:FINAL returnType:kotlin.collections.List<T of foo.bar.Bounded>
+      TYPE_PARAMETER name:R index:0 variance: superTypes:[T of foo.bar.Bounded] reified:false
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Bounded<T of foo.bar.Bounded>
+      VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.collections.List<R of foo.bar.Bounded.atLeastMin>
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='public final fun atLeastMin <R> (<this>: kotlin.collections.List<R of foo.bar.Bounded.atLeastMin>): kotlin.collections.List<T of foo.bar.Bounded> declared in foo.bar.Bounded'
+          CALL 'public final fun filter <T> (<this>: kotlin.collections.Iterable<T of kotlin.collections.filter>, predicate: kotlin.Function1<T of kotlin.collections.filter, kotlin.Boolean>): kotlin.collections.List<T of kotlin.collections.filter> declared in kotlin.collections' type=kotlin.collections.List<R of foo.bar.Bounded.atLeastMin> origin=null
+            TYPE_ARG T: R of foo.bar.Bounded.atLeastMin
+            ARG <this>: GET_VAR '<this>(index:1): kotlin.collections.List<R of foo.bar.Bounded.atLeastMin> declared in foo.bar.Bounded.atLeastMin' type=kotlin.collections.List<R of foo.bar.Bounded.atLeastMin> origin=IMPLICIT_ARGUMENT
+            ARG predicate: FUN_EXPR type=kotlin.Function1<R of foo.bar.Bounded.atLeastMin, kotlin.Boolean> origin=LAMBDA
+              FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Boolean
+                VALUE_PARAMETER kind:Regular name:it index:0 type:R of foo.bar.Bounded.atLeastMin
+                BLOCK_BODY
+                  RETURN type=kotlin.Nothing from='local final fun <anonymous> (it: R of foo.bar.Bounded.atLeastMin): kotlin.Boolean declared in foo.bar.Bounded.atLeastMin'
+                    CALL 'public final fun greaterOrEqual (arg0: kotlin.Int, arg1: kotlin.Int): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=GTEQ
+                      ARG arg0: CALL 'public abstract fun compareTo (other: T of kotlin.Comparable): kotlin.Int declared in kotlin.Comparable' type=kotlin.Int origin=GTEQ
+                        ARG <this>: GET_VAR 'it: R of foo.bar.Bounded.atLeastMin declared in foo.bar.Bounded.atLeastMin.<anonymous>' type=R of foo.bar.Bounded.atLeastMin origin=null
+                        ARG other: CALL 'public final fun <get-min> (): T of foo.bar.Bounded declared in foo.bar.Bounded' type=T of foo.bar.Bounded origin=GET_PROPERTY
+                          ARG <this>: GET_VAR '<this>(index:0): foo.bar.Bounded<T of foo.bar.Bounded> declared in foo.bar.Bounded.atLeastMin' type=foo.bar.Bounded<T of foo.bar.Bounded> origin=IMPLICIT_ARGUMENT
+                      ARG arg1: CONST Int type=kotlin.Int value=0
+    FUN name:flatKeys visibility:public modality:FINAL returnType:kotlin.String
+      TYPE_PARAMETER name:K index:0 variance: superTypes:[kotlin.Any?] reified:false
+      TYPE_PARAMETER name:V index:1 variance: superTypes:[kotlin.collections.Collection<K of foo.bar.Bounded.flatKeys>] reified:false
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Bounded<T of foo.bar.Bounded>
+      VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.collections.Map<K of foo.bar.Bounded.flatKeys, V of foo.bar.Bounded.flatKeys>
+      VALUE_PARAMETER kind:Regular name:extra index:2 type:T of foo.bar.Bounded
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='public final fun flatKeys <K, V> (<this>: kotlin.collections.Map<K of foo.bar.Bounded.flatKeys, V of foo.bar.Bounded.flatKeys>, extra: T of foo.bar.Bounded): kotlin.String declared in foo.bar.Bounded'
+          STRING_CONCATENATION type=kotlin.String
+            CALL 'public final fun sortedBy <T, R> (<this>: kotlin.collections.Iterable<T of kotlin.collections.sortedBy>, selector: kotlin.Function1<T of kotlin.collections.sortedBy, R of kotlin.collections.sortedBy?>): kotlin.collections.List<T of kotlin.collections.sortedBy> declared in kotlin.collections' type=kotlin.collections.List<K of foo.bar.Bounded.flatKeys> origin=null
+              TYPE_ARG T: K of foo.bar.Bounded.flatKeys
+              TYPE_ARG R: kotlin.String
+              ARG <this>: CALL 'public abstract fun <get-keys> (): kotlin.collections.Set<K of kotlin.collections.Map> declared in kotlin.collections.Map' type=kotlin.collections.Set<K of foo.bar.Bounded.flatKeys> origin=GET_PROPERTY
+                ARG <this>: GET_VAR '<this>(index:1): kotlin.collections.Map<K of foo.bar.Bounded.flatKeys, V of foo.bar.Bounded.flatKeys> declared in foo.bar.Bounded.flatKeys' type=kotlin.collections.Map<K of foo.bar.Bounded.flatKeys, V of foo.bar.Bounded.flatKeys> origin=IMPLICIT_ARGUMENT
+              ARG selector: FUN_EXPR type=kotlin.Function1<K of foo.bar.Bounded.flatKeys, kotlin.String?> origin=LAMBDA
+                FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.String?
+                  VALUE_PARAMETER kind:Regular name:it index:0 type:K of foo.bar.Bounded.flatKeys
+                  BLOCK_BODY
+                    RETURN type=kotlin.Nothing from='local final fun <anonymous> (it: K of foo.bar.Bounded.flatKeys): kotlin.String? declared in foo.bar.Bounded.flatKeys'
+                      CALL 'public final fun toString (<this>: kotlin.Any?): kotlin.String declared in kotlin' type=kotlin.String origin=null
+                        ARG <this>: GET_VAR 'it: K of foo.bar.Bounded.flatKeys declared in foo.bar.Bounded.flatKeys.<anonymous>' type=K of foo.bar.Bounded.flatKeys origin=null
+            CONST String type=kotlin.String value="/"
+            GET_VAR 'extra: T of foo.bar.Bounded declared in foo.bar.Bounded.flatKeys' type=T of foo.bar.Bounded origin=null
+  CLASS CLASS name:Box modality:FINAL visibility:public superTypes:[kotlin.Any]
+    annotations:
+      ContextualBridge
+    thisReceiver: VALUE_PARAMETER INSTANCE_RECEIVER kind:DispatchReceiver name:<this> type:foo.bar.Box<T of foo.bar.Box>
+    TYPE_PARAMETER name:T index:0 variance: superTypes:[kotlin.Any?] reified:false
+    PROPERTY name:value visibility:public modality:FINAL [val]
+      FIELD PROPERTY_BACKING_FIELD name:value type:T of foo.bar.Box visibility:private [final]
+        EXPRESSION_BODY
+          GET_VAR 'value: T of foo.bar.Box declared in foo.bar.Box.<init>' type=T of foo.bar.Box origin=INITIALIZE_PROPERTY_FROM_PARAMETER
+      FUN DEFAULT_PROPERTY_ACCESSOR name:<get-value> visibility:public modality:FINAL returnType:T of foo.bar.Box
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Box<T of foo.bar.Box>
+        correspondingProperty: PROPERTY name:value visibility:public modality:FINAL [val]
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun <get-value> (): T of foo.bar.Box declared in foo.bar.Box'
+            GET_FIELD 'FIELD PROPERTY_BACKING_FIELD name:value type:T of foo.bar.Box visibility:private [final]' type=T of foo.bar.Box origin=null
+              receiver: GET_VAR '<this>: foo.bar.Box<T of foo.bar.Box> declared in foo.bar.Box.<get-value>' type=foo.bar.Box<T of foo.bar.Box> origin=null
+    CONSTRUCTOR visibility:public returnType:foo.bar.Box<T of foo.bar.Box> [primary]
+      VALUE_PARAMETER kind:Regular name:value index:0 type:T of foo.bar.Box
+      BLOCK_BODY
+        DELEGATING_CONSTRUCTOR_CALL 'public constructor <init> () declared in kotlin.Any'
+        INSTANCE_INITIALIZER_CALL classDescriptor='CLASS CLASS name:Box modality:FINAL visibility:public superTypes:[kotlin.Any]' type=kotlin.Unit
+    FUN FAKE_OVERRIDE name:equals visibility:public modality:OPEN returnType:kotlin.Boolean [fake_override,operator]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      VALUE_PARAMETER kind:Regular name:other index:1 type:kotlin.Any?
+      overridden:
+        public open fun equals (other: kotlin.Any?): kotlin.Boolean declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:hashCode visibility:public modality:OPEN returnType:kotlin.Int [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun hashCode (): kotlin.Int declared in kotlin.Any
+    FUN FAKE_OVERRIDE name:toString visibility:public modality:OPEN returnType:kotlin.String [fake_override]
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:kotlin.Any
+      overridden:
+        public open fun toString (): kotlin.String declared in kotlin.Any
+    FUN name:describe visibility:public modality:FINAL returnType:kotlin.String
+      TYPE_PARAMETER name:T index:0 variance: superTypes:[kotlin.Any?] reified:false
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Box<T of foo.bar.Box>
+      VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:T of foo.bar.Box.describe
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='public final fun describe <T> (<this>: T of foo.bar.Box.describe): kotlin.String declared in foo.bar.Box'
+          STRING_CONCATENATION type=kotlin.String
+            GET_VAR '<this>(index:1): T of foo.bar.Box.describe declared in foo.bar.Box.describe' type=T of foo.bar.Box.describe origin=null
+            CONST String type=kotlin.String value="/"
+            CALL 'public final fun <get-value> (): T of foo.bar.Box declared in foo.bar.Box' type=T of foo.bar.Box origin=GET_PROPERTY
+              ARG <this>: GET_VAR '<this>(index:0): foo.bar.Box<T of foo.bar.Box> declared in foo.bar.Box.describe' type=foo.bar.Box<T of foo.bar.Box> origin=IMPLICIT_ARGUMENT
+    FUN name:pairWith visibility:public modality:FINAL returnType:kotlin.collections.List<kotlin.Pair<R of foo.bar.Box.pairWith, T of foo.bar.Box>>
+      TYPE_PARAMETER name:R index:0 variance: superTypes:[kotlin.Any?] reified:false
+      VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Box<T of foo.bar.Box>
+      VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.collections.List<R of foo.bar.Box.pairWith>
+      VALUE_PARAMETER kind:Regular name:extra index:2 type:T of foo.bar.Box
+        EXPRESSION_BODY
+          CALL 'public final fun <get-value> (): T of foo.bar.Box declared in foo.bar.Box' type=T of foo.bar.Box origin=GET_PROPERTY
+            ARG <this>: GET_VAR '<this>(index:0): foo.bar.Box<T of foo.bar.Box> declared in foo.bar.Box.pairWith' type=foo.bar.Box<T of foo.bar.Box> origin=IMPLICIT_ARGUMENT
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='public final fun pairWith <R> (<this>: kotlin.collections.List<R of foo.bar.Box.pairWith>, extra: T of foo.bar.Box): kotlin.collections.List<kotlin.Pair<R of foo.bar.Box.pairWith, T of foo.bar.Box>> declared in foo.bar.Box'
+          CALL 'public final fun map <T, R> (<this>: kotlin.collections.Iterable<T of kotlin.collections.map>, transform: kotlin.Function1<T of kotlin.collections.map, R of kotlin.collections.map>): kotlin.collections.List<R of kotlin.collections.map> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Pair<R of foo.bar.Box.pairWith, T of foo.bar.Box>> origin=null
+            TYPE_ARG T: R of foo.bar.Box.pairWith
+            TYPE_ARG R: kotlin.Pair<R of foo.bar.Box.pairWith, T of foo.bar.Box>
+            ARG <this>: GET_VAR '<this>(index:1): kotlin.collections.List<R of foo.bar.Box.pairWith> declared in foo.bar.Box.pairWith' type=kotlin.collections.List<R of foo.bar.Box.pairWith> origin=IMPLICIT_ARGUMENT
+            ARG transform: FUN_EXPR type=kotlin.Function1<R of foo.bar.Box.pairWith, kotlin.Pair<R of foo.bar.Box.pairWith, T of foo.bar.Box>> origin=LAMBDA
+              FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.Pair<R of foo.bar.Box.pairWith, T of foo.bar.Box>
+                VALUE_PARAMETER kind:Regular name:it index:0 type:R of foo.bar.Box.pairWith
+                BLOCK_BODY
+                  RETURN type=kotlin.Nothing from='local final fun <anonymous> (it: R of foo.bar.Box.pairWith): kotlin.Pair<R of foo.bar.Box.pairWith, T of foo.bar.Box> declared in foo.bar.Box.pairWith'
+                    CALL 'public final fun to <A, B> (<this>: A of kotlin.to, that: B of kotlin.to): kotlin.Pair<A of kotlin.to, B of kotlin.to> declared in kotlin' type=kotlin.Pair<R of foo.bar.Box.pairWith, T of foo.bar.Box> origin=null
+                      TYPE_ARG A: R of foo.bar.Box.pairWith
+                      TYPE_ARG B: T of foo.bar.Box
+                      ARG <this>: GET_VAR 'it: R of foo.bar.Box.pairWith declared in foo.bar.Box.pairWith.<anonymous>' type=R of foo.bar.Box.pairWith origin=null
+                      ARG that: GET_VAR 'extra: T of foo.bar.Box declared in foo.bar.Box.pairWith' type=T of foo.bar.Box origin=null
+    PROPERTY name:firstOrValue visibility:public modality:FINAL [val]
+      FUN name:<get-firstOrValue> visibility:public modality:FINAL returnType:kotlin.Any?
+        TYPE_PARAMETER name:R index:0 variance: superTypes:[kotlin.Any?] reified:false
+        VALUE_PARAMETER kind:DispatchReceiver name:<this> index:0 type:foo.bar.Box<T of foo.bar.Box>
+        VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.collections.List<R of foo.bar.Box.<get-firstOrValue>>
+        correspondingProperty: PROPERTY name:firstOrValue visibility:public modality:FINAL [val]
+        BLOCK_BODY
+          RETURN type=kotlin.Nothing from='public final fun <get-firstOrValue> <R> (<this>: kotlin.collections.List<R of foo.bar.Box.<get-firstOrValue>>): kotlin.Any? declared in foo.bar.Box'
+            BLOCK type=kotlin.Any? origin=ELVIS
+              VAR IR_TEMPORARY_VARIABLE name:tmp_0 type:R of foo.bar.Box.<get-firstOrValue>? [val]
+                CALL 'public final fun firstOrNull <T> (<this>: kotlin.collections.List<T of kotlin.collections.firstOrNull>): T of kotlin.collections.firstOrNull? declared in kotlin.collections' type=R of foo.bar.Box.<get-firstOrValue>? origin=null
+                  TYPE_ARG T: R of foo.bar.Box.<get-firstOrValue>
+                  ARG <this>: GET_VAR '<this>(index:1): kotlin.collections.List<R of foo.bar.Box.<get-firstOrValue>> declared in foo.bar.Box.<get-firstOrValue>' type=kotlin.collections.List<R of foo.bar.Box.<get-firstOrValue>> origin=IMPLICIT_ARGUMENT
+              WHEN type=kotlin.Any? origin=null
+                BRANCH
+                  if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+                    ARG arg0: GET_VAR 'val tmp_0: R of foo.bar.Box.<get-firstOrValue>? declared in foo.bar.Box.<get-firstOrValue>' type=R of foo.bar.Box.<get-firstOrValue>? origin=null
+                    ARG arg1: CONST Null type=kotlin.Nothing? value=null
+                  then: CALL 'public final fun <get-value> (): T of foo.bar.Box declared in foo.bar.Box' type=T of foo.bar.Box origin=GET_PROPERTY
+                    ARG <this>: GET_VAR '<this>(index:0): foo.bar.Box<T of foo.bar.Box> declared in foo.bar.Box.<get-firstOrValue>' type=foo.bar.Box<T of foo.bar.Box> origin=IMPLICIT_ARGUMENT
+                BRANCH
+                  if: CONST Boolean type=kotlin.Boolean value=true
+                  then: GET_VAR 'val tmp_0: R of foo.bar.Box.<get-firstOrValue>? declared in foo.bar.Box.<get-firstOrValue>' type=R of foo.bar.Box.<get-firstOrValue>? origin=null
+  FUN name:box visibility:public modality:FINAL returnType:kotlin.String
+    BLOCK_BODY
+      VAR name:result type:kotlin.String [val]
+        CALL 'public final fun with <T, R> (receiver: T of kotlin.with, block: @[ExtensionFunctionType] kotlin.Function1<T of kotlin.with, R of kotlin.with>): R of kotlin.with declared in kotlin' type=kotlin.String origin=null
+          TYPE_ARG T: foo.bar.Box<kotlin.String>
+          TYPE_ARG R: kotlin.String
+          ARG receiver: CONSTRUCTOR_CALL 'public constructor <init> (value: T of foo.bar.Box) declared in foo.bar.Box' type=foo.bar.Box<kotlin.String> origin=null
+            TYPE_ARG (of class) T: kotlin.String
+            ARG value: CONST String type=kotlin.String value="x"
+          ARG block: FUN_EXPR type=@[ExtensionFunctionType] kotlin.Function1<foo.bar.Box<kotlin.String>, kotlin.String> origin=LAMBDA
+            FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.String
+              VALUE_PARAMETER kind:ExtensionReceiver name:$this$with index:0 type:foo.bar.Box<kotlin.String>
+              BLOCK_BODY
+                RETURN type=kotlin.Nothing from='local final fun <anonymous> ($this$with: foo.bar.Box<kotlin.String>): kotlin.String declared in foo.bar.box'
+                  CALL 'public final fun test (box: foo.bar.Box<kotlin.String>): kotlin.String declared in foo.bar' type=kotlin.String origin=null
+                    ARG box: GET_VAR '$this$with: foo.bar.Box<kotlin.String> declared in foo.bar.box.<anonymous>' type=foo.bar.Box<kotlin.String> origin=IMPLICIT_ARGUMENT
+      WHEN type=kotlin.Unit origin=IF
+        BRANCH
+          if: CALL 'public final fun not (): kotlin.Boolean declared in kotlin.Boolean' type=kotlin.Boolean origin=EXCLEQ
+            ARG <this>: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EXCLEQ
+              ARG arg0: GET_VAR 'val result: kotlin.String declared in foo.bar.box' type=kotlin.String origin=null
+              ARG arg1: CONST String type=kotlin.String value="[(1, x), (2, x)]|[(3, y)]|x|42/x"
+          then: RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in foo.bar'
+            STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Fail: "
+              GET_VAR 'val result: kotlin.String declared in foo.bar.box' type=kotlin.String origin=null
+      VAR name:bounded type:kotlin.String [val]
+        CALL 'public final fun with <T, R> (receiver: T of kotlin.with, block: @[ExtensionFunctionType] kotlin.Function1<T of kotlin.with, R of kotlin.with>): R of kotlin.with declared in kotlin' type=kotlin.String origin=null
+          TYPE_ARG T: foo.bar.Bounded<kotlin.Int>
+          TYPE_ARG R: kotlin.String
+          ARG receiver: CONSTRUCTOR_CALL 'public constructor <init> (min: T of foo.bar.Bounded) declared in foo.bar.Bounded' type=foo.bar.Bounded<kotlin.Int> origin=null
+            TYPE_ARG (of class) T: kotlin.Int
+            ARG min: CONST Int type=kotlin.Int value=3
+          ARG block: FUN_EXPR type=@[ExtensionFunctionType] kotlin.Function1<foo.bar.Bounded<kotlin.Int>, kotlin.String> origin=LAMBDA
+            FUN LOCAL_FUNCTION_FOR_LAMBDA name:<anonymous> visibility:local modality:FINAL returnType:kotlin.String
+              VALUE_PARAMETER kind:ExtensionReceiver name:$this$with index:0 type:foo.bar.Bounded<kotlin.Int>
+              BLOCK_BODY
+                RETURN type=kotlin.Nothing from='local final fun <anonymous> ($this$with: foo.bar.Bounded<kotlin.Int>): kotlin.String declared in foo.bar.box'
+                  CALL 'public final fun testBounded ($context-Bounded: foo.bar.Bounded<kotlin.Int>): kotlin.String declared in foo.bar' type=kotlin.String origin=null
+                    ARG $context-Bounded: GET_VAR '$this$with: foo.bar.Bounded<kotlin.Int> declared in foo.bar.box.<anonymous>' type=foo.bar.Bounded<kotlin.Int> origin=IMPLICIT_ARGUMENT
+      RETURN type=kotlin.Nothing from='public final fun box (): kotlin.String declared in foo.bar'
+        WHEN type=kotlin.String origin=IF
+          BRANCH
+            if: CALL 'public final fun EQEQ (arg0: kotlin.Any?, arg1: kotlin.Any?): kotlin.Boolean declared in kotlin.internal.ir' type=kotlin.Boolean origin=EQEQ
+              ARG arg0: GET_VAR 'val bounded: kotlin.String declared in foo.bar.box' type=kotlin.String origin=null
+              ARG arg1: CONST String type=kotlin.String value="[5, 3][a]/9"
+            then: CONST String type=kotlin.String value="OK"
+          BRANCH
+            if: CONST Boolean type=kotlin.Boolean value=true
+            then: STRING_CONCATENATION type=kotlin.String
+              CONST String type=kotlin.String value="Fail bounded: "
+              GET_VAR 'val bounded: kotlin.String declared in foo.bar.box' type=kotlin.String origin=null
+  FUN name:test visibility:public modality:FINAL returnType:kotlin.String
+    VALUE_PARAMETER kind:Context name:box index:0 type:foo.bar.Box<kotlin.String>
+    BLOCK_BODY
+      VAR name:pairs type:kotlin.collections.List<kotlin.Pair<kotlin.Int, kotlin.String>> [val]
+        CALL 'public final fun pairWith <R, T> (box: foo.bar.Box<T of foo.bar.pairWith>, <this>: kotlin.collections.List<R of foo.bar.pairWith>, extra: T of foo.bar.pairWith): kotlin.collections.List<kotlin.Pair<R of foo.bar.pairWith, T of foo.bar.pairWith>> declared in foo.bar' type=kotlin.collections.List<kotlin.Pair<kotlin.Int, kotlin.String>> origin=null
+          TYPE_ARG R: kotlin.Int
+          TYPE_ARG T: kotlin.String
+          ARG box: GET_VAR 'box: foo.bar.Box<kotlin.String> declared in foo.bar.test' type=foo.bar.Box<kotlin.String> origin=null
+          ARG <this>: CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Int> origin=null
+            TYPE_ARG T: kotlin.Int
+            ARG elements: VARARG type=kotlin.Array<out kotlin.Int> varargElementType=kotlin.Int
+              CONST Int type=kotlin.Int value=1
+              CONST Int type=kotlin.Int value=2
+      VAR name:pairs2 type:kotlin.collections.List<kotlin.Pair<kotlin.Int, kotlin.String>> [val]
+        CALL 'public final fun pairWith <R, T> (box: foo.bar.Box<T of foo.bar.pairWith>, <this>: kotlin.collections.List<R of foo.bar.pairWith>, extra: T of foo.bar.pairWith): kotlin.collections.List<kotlin.Pair<R of foo.bar.pairWith, T of foo.bar.pairWith>> declared in foo.bar' type=kotlin.collections.List<kotlin.Pair<kotlin.Int, kotlin.String>> origin=null
+          TYPE_ARG R: kotlin.Int
+          TYPE_ARG T: kotlin.String
+          ARG box: GET_VAR 'box: foo.bar.Box<kotlin.String> declared in foo.bar.test' type=foo.bar.Box<kotlin.String> origin=null
+          ARG <this>: CALL 'public final fun listOf <T> (element: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Int> origin=null
+            TYPE_ARG T: kotlin.Int
+            ARG element: CONST Int type=kotlin.Int value=3
+          ARG extra: CONST String type=kotlin.String value="y"
+      VAR name:first type:kotlin.Any? [val]
+        CALL 'public final fun <get-firstOrValue> <R, T> (box: foo.bar.Box<T of foo.bar.<get-firstOrValue>>, <this>: kotlin.collections.List<R of foo.bar.<get-firstOrValue>>): kotlin.Any? declared in foo.bar' type=kotlin.Any? origin=GET_PROPERTY
+          TYPE_ARG R: kotlin.Int
+          TYPE_ARG T: kotlin.String
+          ARG box: GET_VAR 'box: foo.bar.Box<kotlin.String> declared in foo.bar.test' type=foo.bar.Box<kotlin.String> origin=null
+          ARG <this>: CALL 'public final fun emptyList <T> (): kotlin.collections.List<T of kotlin.collections.emptyList> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Int> origin=null
+            TYPE_ARG T: kotlin.Int
+      VAR name:described type:kotlin.String [val]
+        CALL 'public final fun describe <T, T1> (box: foo.bar.Box<T1 of foo.bar.describe>, <this>: T of foo.bar.describe): kotlin.String declared in foo.bar' type=kotlin.String origin=null
+          TYPE_ARG T: kotlin.Int
+          TYPE_ARG T1: kotlin.String
+          ARG box: GET_VAR 'box: foo.bar.Box<kotlin.String> declared in foo.bar.test' type=foo.bar.Box<kotlin.String> origin=null
+          ARG <this>: CONST Int type=kotlin.Int value=42
+      RETURN type=kotlin.Nothing from='public final fun test (box: foo.bar.Box<kotlin.String>): kotlin.String declared in foo.bar'
+        STRING_CONCATENATION type=kotlin.String
+          GET_VAR 'val pairs: kotlin.collections.List<kotlin.Pair<kotlin.Int, kotlin.String>> declared in foo.bar.test' type=kotlin.collections.List<kotlin.Pair<kotlin.Int, kotlin.String>> origin=null
+          CONST String type=kotlin.String value="|"
+          GET_VAR 'val pairs2: kotlin.collections.List<kotlin.Pair<kotlin.Int, kotlin.String>> declared in foo.bar.test' type=kotlin.collections.List<kotlin.Pair<kotlin.Int, kotlin.String>> origin=null
+          CONST String type=kotlin.String value="|"
+          GET_VAR 'val first: kotlin.Any? declared in foo.bar.test' type=kotlin.Any? origin=null
+          CONST String type=kotlin.String value="|"
+          GET_VAR 'val described: kotlin.String declared in foo.bar.test' type=kotlin.String origin=null
+  FUN name:testBounded visibility:public modality:FINAL returnType:kotlin.String
+    VALUE_PARAMETER UNDERSCORE_PARAMETER kind:Context name:$context-Bounded index:0 type:foo.bar.Bounded<kotlin.Int>
+    BLOCK_BODY
+      RETURN type=kotlin.Nothing from='public final fun testBounded ($context-Bounded: foo.bar.Bounded<kotlin.Int>): kotlin.String declared in foo.bar'
+        CALL 'public final fun plus (other: kotlin.Any?): kotlin.String declared in kotlin.String' type=kotlin.String origin=PLUS
+          ARG <this>: CALL 'public open fun toString (): kotlin.String declared in kotlin.collections.List' type=kotlin.String origin=null
+            ARG <this>: TYPE_OP type=kotlin.Any origin=IMPLICIT_CAST typeOperand=kotlin.Any
+              CALL 'public final fun atLeastMin <R, T> (bounded: foo.bar.Bounded<T of foo.bar.atLeastMin>, <this>: kotlin.collections.List<R of foo.bar.atLeastMin>): kotlin.collections.List<T of foo.bar.atLeastMin> declared in foo.bar' type=kotlin.collections.List<kotlin.Int> origin=null
+                TYPE_ARG R: kotlin.Int
+                TYPE_ARG T: kotlin.Int
+                ARG bounded: GET_VAR '$context-Bounded: foo.bar.Bounded<kotlin.Int> declared in foo.bar.testBounded' type=foo.bar.Bounded<kotlin.Int> origin=null
+                ARG <this>: CALL 'public final fun listOf <T> (vararg elements: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<kotlin.Int> origin=null
+                  TYPE_ARG T: kotlin.Int
+                  ARG elements: VARARG type=kotlin.Array<out kotlin.Int> varargElementType=kotlin.Int
+                    CONST Int type=kotlin.Int value=1
+                    CONST Int type=kotlin.Int value=5
+                    CONST Int type=kotlin.Int value=3
+          ARG other: CALL 'public final fun flatKeys <K, V, T> (bounded: foo.bar.Bounded<T of foo.bar.flatKeys>, <this>: kotlin.collections.Map<K of foo.bar.flatKeys, V of foo.bar.flatKeys>, extra: T of foo.bar.flatKeys): kotlin.String declared in foo.bar' type=kotlin.String origin=null
+            TYPE_ARG K: kotlin.String
+            TYPE_ARG V: kotlin.collections.List<kotlin.String>
+            TYPE_ARG T: kotlin.Int
+            ARG bounded: GET_VAR '$context-Bounded: foo.bar.Bounded<kotlin.Int> declared in foo.bar.testBounded' type=foo.bar.Bounded<kotlin.Int> origin=null
+            ARG <this>: CALL 'public final fun mapOf <K, V> (pair: kotlin.Pair<K of kotlin.collections.mapOf, V of kotlin.collections.mapOf>): kotlin.collections.Map<K of kotlin.collections.mapOf, V of kotlin.collections.mapOf> declared in kotlin.collections' type=kotlin.collections.Map<kotlin.String, kotlin.collections.List<kotlin.String>> origin=null
+              TYPE_ARG K: kotlin.String
+              TYPE_ARG V: kotlin.collections.List<kotlin.String>
+              ARG pair: CALL 'public final fun to <A, B> (<this>: A of kotlin.to, that: B of kotlin.to): kotlin.Pair<A of kotlin.to, B of kotlin.to> declared in kotlin' type=kotlin.Pair<kotlin.String, kotlin.collections.List<kotlin.String>> origin=null
+                TYPE_ARG A: kotlin.String
+                TYPE_ARG B: kotlin.collections.List<kotlin.String>
+                ARG <this>: CONST String type=kotlin.String value="a"
+                ARG that: CALL 'public final fun listOf <T> (element: T of kotlin.collections.listOf): kotlin.collections.List<T of kotlin.collections.listOf> declared in kotlin.collections' type=kotlin.collections.List<kotlin.String> origin=null
+                  TYPE_ARG T: kotlin.String
+                  ARG element: CONST String type=kotlin.String value="a"
+            ARG extra: CONST Int type=kotlin.Int value=9
+FILE fqName:foo.bar fileName:foo/bar/BoundedContextualBridges.kt
+  FUN GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:atLeastMin visibility:public modality:FINAL returnType:kotlin.collections.List<T of foo.bar.atLeastMin>
+    TYPE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:R index:0 variance: superTypes:[T of foo.bar.atLeastMin] reified:false
+    TYPE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:T index:1 variance: superTypes:[kotlin.Comparable<T of foo.bar.atLeastMin>] reified:false
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Context name:bounded index:0 type:foo.bar.Bounded<T of foo.bar.atLeastMin>
+    VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.collections.List<R of foo.bar.atLeastMin>
+    BLOCK_BODY
+      RETURN type=kotlin.Nothing from='public final fun atLeastMin <R, T> (bounded: foo.bar.Bounded<T of foo.bar.atLeastMin>, <this>: kotlin.collections.List<R of foo.bar.atLeastMin>): kotlin.collections.List<T of foo.bar.atLeastMin> declared in foo.bar'
+        CALL 'public final fun atLeastMin <R> (<this>: kotlin.collections.List<R of foo.bar.Bounded.atLeastMin>): kotlin.collections.List<T of foo.bar.Bounded> declared in foo.bar.Bounded' type=kotlin.collections.List<T of foo.bar.atLeastMin> origin=null
+          TYPE_ARG R: R of foo.bar.atLeastMin
+          ARG <this>(index:0): GET_VAR 'bounded: foo.bar.Bounded<T of foo.bar.atLeastMin> declared in foo.bar.atLeastMin' type=foo.bar.Bounded<T of foo.bar.atLeastMin> origin=null
+          ARG <this>(index:1): GET_VAR '<this>: kotlin.collections.List<R of foo.bar.atLeastMin> declared in foo.bar.atLeastMin' type=kotlin.collections.List<R of foo.bar.atLeastMin> origin=null
+  FUN GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:flatKeys visibility:public modality:FINAL returnType:kotlin.String
+    TYPE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:K index:0 variance: superTypes:[kotlin.Any?] reified:false
+    TYPE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:V index:1 variance: superTypes:[kotlin.collections.Collection<K of foo.bar.flatKeys>] reified:false
+    TYPE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:T index:2 variance: superTypes:[kotlin.Comparable<T of foo.bar.flatKeys>] reified:false
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Context name:bounded index:0 type:foo.bar.Bounded<T of foo.bar.flatKeys>
+    VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.collections.Map<K of foo.bar.flatKeys, V of foo.bar.flatKeys>
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Regular name:extra index:2 type:T of foo.bar.flatKeys
+    BLOCK_BODY
+      RETURN type=kotlin.Nothing from='public final fun flatKeys <K, V, T> (bounded: foo.bar.Bounded<T of foo.bar.flatKeys>, <this>: kotlin.collections.Map<K of foo.bar.flatKeys, V of foo.bar.flatKeys>, extra: T of foo.bar.flatKeys): kotlin.String declared in foo.bar'
+        CALL 'public final fun flatKeys <K, V> (<this>: kotlin.collections.Map<K of foo.bar.Bounded.flatKeys, V of foo.bar.Bounded.flatKeys>, extra: T of foo.bar.Bounded): kotlin.String declared in foo.bar.Bounded' type=kotlin.String origin=null
+          TYPE_ARG K: K of foo.bar.flatKeys
+          TYPE_ARG V: V of foo.bar.flatKeys
+          ARG <this>(index:0): GET_VAR 'bounded: foo.bar.Bounded<T of foo.bar.flatKeys> declared in foo.bar.flatKeys' type=foo.bar.Bounded<T of foo.bar.flatKeys> origin=null
+          ARG <this>(index:1): GET_VAR '<this>: kotlin.collections.Map<K of foo.bar.flatKeys, V of foo.bar.flatKeys> declared in foo.bar.flatKeys' type=kotlin.collections.Map<K of foo.bar.flatKeys, V of foo.bar.flatKeys> origin=null
+          ARG extra: GET_VAR 'extra: T of foo.bar.flatKeys declared in foo.bar.flatKeys' type=T of foo.bar.flatKeys origin=null
+FILE fqName:foo.bar fileName:foo/bar/BoxContextualBridges.kt
+  FUN GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:describe visibility:public modality:FINAL returnType:kotlin.String
+    TYPE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:T index:0 variance: superTypes:[kotlin.Any?] reified:false
+    TYPE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:T1 index:1 variance: superTypes:[kotlin.Any?] reified:false
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Context name:box index:0 type:foo.bar.Box<T1 of foo.bar.describe>
+    VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:T of foo.bar.describe
+    BLOCK_BODY
+      RETURN type=kotlin.Nothing from='public final fun describe <T, T1> (box: foo.bar.Box<T1 of foo.bar.describe>, <this>: T of foo.bar.describe): kotlin.String declared in foo.bar'
+        CALL 'public final fun describe <T> (<this>: T of foo.bar.Box.describe): kotlin.String declared in foo.bar.Box' type=kotlin.String origin=null
+          TYPE_ARG T: T of foo.bar.describe
+          ARG <this>(index:0): GET_VAR 'box: foo.bar.Box<T1 of foo.bar.describe> declared in foo.bar.describe' type=foo.bar.Box<T1 of foo.bar.describe> origin=null
+          ARG <this>(index:1): GET_VAR '<this>: T of foo.bar.describe declared in foo.bar.describe' type=T of foo.bar.describe origin=null
+  FUN GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:pairWith visibility:public modality:FINAL returnType:kotlin.collections.List<kotlin.Pair<R of foo.bar.pairWith, T of foo.bar.pairWith>>
+    TYPE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:R index:0 variance: superTypes:[kotlin.Any?] reified:false
+    TYPE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:T index:1 variance: superTypes:[kotlin.Any?] reified:false
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Context name:box index:0 type:foo.bar.Box<T of foo.bar.pairWith>
+    VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.collections.List<R of foo.bar.pairWith>
+    VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Regular name:extra index:2 type:T of foo.bar.pairWith
+      EXPRESSION_BODY
+        CALL 'public final fun <get-value> (): T of foo.bar.Box declared in foo.bar.Box' type=T of foo.bar.pairWith origin=GET_PROPERTY
+          ARG <this>: GET_VAR 'box: foo.bar.Box<T of foo.bar.pairWith> declared in foo.bar.pairWith' type=foo.bar.Box<T of foo.bar.pairWith> origin=IMPLICIT_ARGUMENT
+    BLOCK_BODY
+      RETURN type=kotlin.Nothing from='public final fun pairWith <R, T> (box: foo.bar.Box<T of foo.bar.pairWith>, <this>: kotlin.collections.List<R of foo.bar.pairWith>, extra: T of foo.bar.pairWith): kotlin.collections.List<kotlin.Pair<R of foo.bar.pairWith, T of foo.bar.pairWith>> declared in foo.bar'
+        CALL 'public final fun pairWith <R> (<this>: kotlin.collections.List<R of foo.bar.Box.pairWith>, extra: T of foo.bar.Box): kotlin.collections.List<kotlin.Pair<R of foo.bar.Box.pairWith, T of foo.bar.Box>> declared in foo.bar.Box' type=kotlin.collections.List<kotlin.Pair<R of foo.bar.pairWith, T of foo.bar.pairWith>> origin=null
+          TYPE_ARG R: R of foo.bar.pairWith
+          ARG <this>(index:0): GET_VAR 'box: foo.bar.Box<T of foo.bar.pairWith> declared in foo.bar.pairWith' type=foo.bar.Box<T of foo.bar.pairWith> origin=null
+          ARG <this>(index:1): GET_VAR '<this>: kotlin.collections.List<R of foo.bar.pairWith> declared in foo.bar.pairWith' type=kotlin.collections.List<R of foo.bar.pairWith> origin=null
+          ARG extra: GET_VAR 'extra: T of foo.bar.pairWith declared in foo.bar.pairWith' type=T of foo.bar.pairWith origin=null
+  PROPERTY GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:firstOrValue visibility:public modality:FINAL [val]
+    FUN DEFAULT_PROPERTY_ACCESSOR name:<get-firstOrValue> visibility:public modality:FINAL returnType:kotlin.Any?
+      TYPE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:R index:0 variance: superTypes:[kotlin.Any?] reified:false
+      TYPE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:T index:1 variance: superTypes:[kotlin.Any?] reified:false
+      VALUE_PARAMETER GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] kind:Context name:box index:0 type:foo.bar.Box<T of foo.bar.<get-firstOrValue>>
+      VALUE_PARAMETER kind:ExtensionReceiver name:<this> index:1 type:kotlin.collections.List<R of foo.bar.<get-firstOrValue>>
+      correspondingProperty: PROPERTY GENERATED[de.rakhman.contextualbridge.compiler.fir.ContextualBridgeKey] name:firstOrValue visibility:public modality:FINAL [val]
+      BLOCK_BODY
+        RETURN type=kotlin.Nothing from='public final fun <get-firstOrValue> <R, T> (box: foo.bar.Box<T of foo.bar.<get-firstOrValue>>, <this>: kotlin.collections.List<R of foo.bar.<get-firstOrValue>>): kotlin.Any? declared in foo.bar'
+          CALL 'public final fun <get-firstOrValue> <R> (<this>: kotlin.collections.List<R of foo.bar.Box.<get-firstOrValue>>): kotlin.Any? declared in foo.bar.Box' type=kotlin.Any? origin=null
+            TYPE_ARG R: R of foo.bar.<get-firstOrValue>
+            ARG <this>(index:0): GET_VAR 'box: foo.bar.Box<T of foo.bar.<get-firstOrValue>> declared in foo.bar.<get-firstOrValue>' type=foo.bar.Box<T of foo.bar.<get-firstOrValue>> origin=null
+            ARG <this>(index:1): GET_VAR '<this>: kotlin.collections.List<R of foo.bar.<get-firstOrValue>> declared in foo.bar.<get-firstOrValue>' type=kotlin.collections.List<R of foo.bar.<get-firstOrValue>> origin=null

@@ -1,0 +1,109 @@
+FILE: objectsAndInterfaces.kt
+    package foo.bar
+
+    @R|de/rakhman/contextualbridge/ContextualBridge|() public final object Formatter : R|kotlin/Any| {
+        private constructor(): R|foo/bar/Formatter| {
+            super<R|kotlin/Any|>()
+        }
+
+        public final var prefix: R|kotlin/String| = String(>)
+            public get(): R|kotlin/String|
+            public set(value: R|kotlin/String|): R|kotlin/Unit|
+
+        public final fun R|kotlin/String|.formatted(): R|kotlin/String| {
+            ^formatted this@R|foo/bar/Formatter|.R|foo/bar/Formatter.prefix|.R|kotlin/String.plus|(this@R|foo/bar/Formatter.formatted|)
+        }
+
+        public final infix fun R|kotlin/Int|.times(s: R|kotlin/String|): R|kotlin/String| {
+            ^times R|<local>/s|.R|kotlin/text/repeat|(this@R|foo/bar/Formatter.times|)
+        }
+
+        public final operator fun R|kotlin/String|.unaryMinus(): R|kotlin/String| {
+            ^unaryMinus this@R|foo/bar/Formatter.unaryMinus|.R|kotlin/text/reversed|()
+        }
+
+    }
+    @R|de/rakhman/contextualbridge/ContextualBridge|() public abstract interface Scope : R|kotlin/Any| {
+        public abstract val R|kotlin/Int|.doubled: R|kotlin/Int|
+            public get(): R|kotlin/Int|
+
+        public open fun R|kotlin/String|.shout(): R|kotlin/String| {
+            ^shout this@R|foo/bar/Scope.shout|.R|kotlin/text/uppercase|().R|kotlin/String.plus|(String(!))
+        }
+
+    }
+    public final class ScopeImpl : R|foo/bar/Scope| {
+        public constructor(): R|foo/bar/ScopeImpl| {
+            super<R|kotlin/Any|>()
+        }
+
+        public open override val R|kotlin/Int|.doubled: R|kotlin/Int|
+            public get(): R|kotlin/Int| {
+                ^ this@R|foo/bar/ScopeImpl.doubled|.R|kotlin/Int.times|(Int(2))
+            }
+
+    }
+    public final class Outer : R|kotlin/Any| {
+        public constructor(): R|foo/bar/Outer| {
+            super<R|kotlin/Any|>()
+        }
+
+        @R|de/rakhman/contextualbridge/ContextualBridge|() public final class Nested : R|kotlin/Any| {
+            public constructor(): R|foo/bar/Outer.Nested| {
+                super<R|kotlin/Any|>()
+            }
+
+            public final fun R|kotlin/Int|.inc2(): R|kotlin/Int| {
+                ^inc2 this@R|foo/bar/Outer.Nested.inc2|.R|kotlin/Int.plus|(Int(2))
+            }
+
+        }
+
+    }
+    context(<unused var>: R|foo/bar/Formatter|, <unused var>: R|foo/bar/Scope|, <unused var>: R|foo/bar/Outer.Nested|)
+    public final fun test(): R|kotlin/String| {
+        ^test context(R|<local>/<unused var>|) String(a).R|foo/bar/formatted|().R|kotlin/String.plus|(context(R|<local>/<unused var>|) Int(3).R|foo/bar/times|(String(b))).R|kotlin/String.plus|(context(R|<local>/<unused var>|) String(cd).R|foo/bar/unaryMinus|()).R|kotlin/String.plus|(context(R|<local>/<unused var>|) Int(4).R|foo/bar/doubled|).R|kotlin/String.plus|(context(R|<local>/<unused var>|) String(hi).R|foo/bar/shout|()).R|kotlin/String.plus|(context(R|<local>/<unused var>|) Int(1).R|foo/bar/inc2|())
+    }
+    public final fun box(): R|kotlin/String| {
+        lval result: R|kotlin/String| = R|kotlin/with|<R|foo/bar/Formatter|, R|kotlin/String|>(Q|foo/bar/Formatter|, <L> = with@fun R|foo/bar/Formatter|.<anonymous>(): R|kotlin/String| <inline=Inline, kind=EXACTLY_ONCE>  {
+            ^ R|kotlin/with|<R|foo/bar/ScopeImpl|, R|kotlin/String|>(R|foo/bar/ScopeImpl.ScopeImpl|(), <L> = with@fun R|foo/bar/ScopeImpl|.<anonymous>(): R|kotlin/String| <inline=Inline, kind=EXACTLY_ONCE>  {
+                ^ R|kotlin/with|<R|foo/bar/Outer.Nested|, R|kotlin/String|>(Q|foo/bar/Outer|.R|foo/bar/Outer.Nested.Nested|(), <L> = with@fun R|foo/bar/Outer.Nested|.<anonymous>(): R|kotlin/String| <inline=Inline, kind=EXACTLY_ONCE>  {
+                    ^ context(this@R|special/anonymous|, this@R|special/anonymous|, this@R|special/anonymous|) R|foo/bar/test|()
+                }
+                )
+            }
+            )
+        }
+        )
+        ^box when () {
+            ==(R|<local>/result|, String(>abbbdc8HI!3)) ->  {
+                String(OK)
+            }
+            else ->  {
+                <strcat>(String(Fail: ), R|<local>/result|)
+            }
+        }
+
+    }
+FILE: foo/bar/FormatterContextualBridges.kt
+    package foo.bar
+
+    context(formatter: R|foo/bar/Formatter|)
+    public final fun R|kotlin/String|.formatted(): R|kotlin/String|
+    context(formatter: R|foo/bar/Formatter|)
+    public final infix fun R|kotlin/Int|.times(s: R|kotlin/String|): R|kotlin/String|
+    context(formatter: R|foo/bar/Formatter|)
+    public final operator fun R|kotlin/String|.unaryMinus(): R|kotlin/String|
+FILE: foo/bar/ScopeContextualBridges.kt
+    package foo.bar
+
+    context(scope: R|foo/bar/Scope|)
+    public final val R|kotlin/Int|.doubled: R|kotlin/Int|
+        public get(): R|kotlin/Int|
+    context(scope: R|foo/bar/Scope|)
+    public final fun R|kotlin/String|.shout(): R|kotlin/String|
+FILE: foo/bar/Outer_NestedContextualBridges.kt
+    package foo.bar
+
+    context(nested: R|foo/bar/Outer.Nested|)
+    public final fun R|kotlin/Int|.inc2(): R|kotlin/Int|
